@@ -59,6 +59,7 @@ def _segments(day):
                 "start": s["start"], "end": s["end"], "giay": s["giay"],
                 "tom_tat": c.get("tom_tat", ""), "tu_khoa": c.get("tu_khoa", []), "kc": c.get("kc", []),
                 "cot_loi": bool(c.get("cot_loi")), "co_cau_tu_kiem": bool(c.get("cau_tu_kiem")),
+                "covers": c.get("covers", []),
             })
     return out
 
@@ -92,7 +93,8 @@ def get_lesson_map(day: str) -> dict:
     d = norm_day(day)
     if d not in available_days():
         return {"loi": "khong_co", "day": d, "co_san": available_days()}
-    return {"day": d, "tieu_de": CONTENT[d]["tieu_de"], "doan": _segments(d)}
+    return {"day": d, "tieu_de": CONTENT[d]["tieu_de"],
+            "muc_tieu": CONTENT[d].get("muc_tieu", []), "doan": _segments(d)}
 
 
 @tool

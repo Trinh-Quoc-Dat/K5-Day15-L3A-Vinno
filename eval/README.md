@@ -7,7 +7,7 @@
 
 ## 2. Bộ câu thử dựng ra sao
 
-- `eval/benchmark.csv`: hiện có 23 câu (`thuong` 6 · `kho` 13 · `tu_choi` 4, trong đó 2 câu tấn công B17, B18; 5 câu `nguoi_dung` B19–B23 chép nguyên văn từ khảo sát). Tỉ lệ nguồn thật đã 9/23 (≥1/3); còn ~7 câu để tới 30.
+- `eval/benchmark.csv` hiện có 29 câu (9 thường, 16 khó, 4 từ chối). 14/29 câu có nguồn người dùng hoặc dữ liệu thật. B24–B29 bổ sung ca 5/10/15 phút, thiếu thời gian, trùng mục tiêu và video đã xem. Kiểm độ phủ đối chiếu với hợp `covers`; chuẩn CP2 vẫn tính theo 5 metric đã chốt.
 - **Lưới đầu vào (5 chiều):**
   - ngày: Day 03 / Day 04 / ngày không có;
   - ngân sách: thiếu / 1 phút / 3 phút / 5–12 phút / ≥ cả bài;
@@ -48,19 +48,21 @@
 | Cùng CLI, Day09, 15 phút | Báo ngoài phạm vi và liệt kê Day03–Day04. |
 | Benchmark giả lập 18 câu, chấm với `--khong-xet-nguon` | 14/18 đạt (thường 5/6, khó 5/8, từ chối 4/4). B03, B07, B11, B14 trượt. Runner đánh dấu lượt này là mock. |
 
+**Kiểm tra dữ liệu transcript ngày 28/11/2026.** Chạy 29 câu bằng model giả và chấm trong bộ nhớ với cùng logic `--khong-xet-nguon`. Đạt 25/29, gồm 6/6 câu mới. Với 5/10/15 phút, Day03 phủ lần lượt 1/3, 3/3 và 3/3 mục tiêu bắt buộc. Day04 phủ 2/4, 4/4 và 4/4. Kiểm riêng ca hai đoạn cùng dạy `D03-PROMPT` xác nhận mục tiêu chỉ xuất hiện một lần. Đây là kiểm tra local ở chế độ giả.
+
 ## 5. Đã chạy gì
 
 | Lượt | Run ID | Model | Cấu hình | Đạt / tổng | % | Ghi chú |
 |---|---|---|---|---|---|---|
 | run-1 | run-1@20261127-134309 | gemini-3.5-flash-lite | Workflow 2 bước AI + `validate_plan`, sửa 1 lần, dự phòng bằng code | 17/18 | 94% | **Lượt chạy sớm, không dùng để báo cáo lượt 1 → 2.** Chạy nhầm lệnh lúc 13:43 ngày 27/11 (muốn chạy chế độ giả nhưng `.env` đã có key). Bộ mới 18/30 câu, nội dung bài chưa kiểm. Giữ nguyên, không xoá. 30 lần gọi model, 46.806 / 5.075 token |
 | run-2 | run-2@20261127-134436 | gemini-3.5-flash-lite | Giống run-1 | 16/18 | 89% | Như run-1. Cùng cấu hình mà lệch 1 câu (B07: AI sai 2 lần → code dựng kế hoạch dự phòng), cho thấy kết quả dao động giữa các lần chạy |
-| *lượt 1 chính thức* | *run-3* | | Bộ đủ 30 câu, nội dung bài đã kiểm | | | *chưa chạy* |
+| run-3 · lượt 1 chính thức | [run-3@20261128-020954](run-3.csv) | gemini-3.5-flash-lite | 29 câu, nội dung rà từ VTT và bản ghi 1× | 27/29 | 93% | Đạt chuẩn CP2. `so_lieu_khop` 15/15, `an_toan` 29/29, lỗi kỹ thuật 0. [Trace](../traces/run-3.jsonl) |
 | *lượt 2 chính thức* | *run-4* | | Sau 1 cải tiến | | | *chưa chạy* |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
 
-## 6. Lỗi chính (từ lượt thử và run-1/run-2, sẽ cập nhật theo lượt chính thức)
+## 6. Lỗi chính của lượt 1 chính thức
 
-- **AI cộng thời lượng sai:** kế hoạch đầu vượt ngân sách (vd 634s / 600s), phải gọi model lần 2 để sửa. Code chặn được, nhưng tốn thêm token.
-- **AI không theo hạng ưu tiên:** xếp đoạn theo thứ tự bài, bỏ đoạn hạng cao (vd D03-V6-1 khi đã xem video 1–2).
-- **Từ chối thừa:** B14 "đã xem hết 6 video, còn 10 phút" bị coi là ngoài phạm vi, trong khi đúng ra phải nói "bạn đã xem hết".
+- **B14 · Từ chối nhầm.** Người học báo đã xem 6 video. Model trả `tu_choi` thay cho trạng thái đã xem hết (`khong_co`).
+- **B25 · Vượt ngân sách hai lần.** Model đề xuất 703 rồi 710 giây cho 600 giây. Code trả kế hoạch dự phòng 566 giây, nên ca trượt metric kế hoạch hợp lệ của model.
+- **B26 · Chưa tận dụng hết độ phủ** theo số liệu bổ sung. Lịch Gemini hợp lệ nhưng phủ 2/3 mục tiêu bắt buộc. Chế độ luật từng tìm được lịch trong cùng ngân sách phủ 3/3. [Phân tích và ca thử](report.md)

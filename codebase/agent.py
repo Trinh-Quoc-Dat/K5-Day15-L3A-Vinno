@@ -280,7 +280,7 @@ def plan_part(text, s1, day, budget_s, res, fake):
         plan = code_plan(remaining, sig, budget_s, why="đủ thời gian xem cả phần còn lại của bài")
         plan["loi_mo_dau"] = "Bạn đủ thời gian xem hết phần còn lại của bài — xem theo thứ tự dưới đây."
         res["actions"].append("ke_hoach")
-        res["plan"] = finish(plan, segs, sig, budget_s, "code_xem_het")
+        res["plan"] = finish(plan, lesson, budget_s, "code_xem_het")
         return
     if not core_left or min(s["giay"] for s in core_left) > budget_s:   # code: không đủ cho đoạn cốt lõi nào
         need = min(s["giay"] for s in core_left) if core_left else 0
@@ -321,10 +321,11 @@ def plan_part(text, s1, day, budget_s, res, fake):
         res["actions"].append("khong_co")
         say(res, "khong_co", "Phần \"%s\" không có trong video pre-class Day %s, nên kế hoạch dưới đây theo các ý cốt lõi của bài." % (concern, day))
     res["actions"].append("ke_hoach")
-    res["plan"] = finish(plan, segs, sig, budget_s, source)
+    res["plan"] = finish(plan, lesson, budget_s, source)
 
 
-def finish(plan, segs, sig, budget_s, source):
+def finish(plan, lesson, budget_s, source):
+    segs = lesson["doan"]
     by = {s["code"]: s for s in segs}
     items = []
     # thứ tự xem = thứ tự trong bài (code xếp, không phụ thuộc model)
@@ -332,10 +333,14 @@ def finish(plan, segs, sig, budget_s, source):
         s = by[c]
         items.append({"code": c, "video_so": s["video_so"], "video_tieu_de": s["video_tieu_de"], "start": s["start"],
                       "end": s["end"], "giay": s["giay"], "tom_tat": s["tom_tat"],
-                      "ly_do": (plan.get("reasons") or {}).get(c, "")})
+                      "ly_do": (plan.get("reasons") or {}).get(c, ""), "covers": s["covers"]})
+    covered = {target for item in items for target in item["covers"]}
+    objectives = lesson["muc_tieu"]
     chk = plan.get("check_segment")
     q = get_check_question(chk) if chk else {}
     return {"items": items, "tong_giay": sum(i["giay"] for i in items), "budget_s": budget_s,
+            "muc_tieu_da_phu": [m for m in objectives if m["id"] in covered],
+            "muc_tieu_bat_buoc_con_lai": [m for m in objectives if m["required"] and m["id"] not in covered],
             "check": {"code": chk, "hoi": q.get("hoi"), "dap_an": q.get("dap_an")} if q else None,
             "loi_mo_dau": clean(plan.get("loi_mo_dau"), 160, digits=False), "nguon": source,
             "con_lai": [s["code"] for s in segs if s["code"] not in plan.get("segments", [])]}
@@ -362,6 +367,10 @@ def render(res):
             lines.append("   Nội dung: %s" % it["tom_tat"])
             lines.append("   Vì sao: %s" % it["ly_do"])
         lines.append("Tổng: %s / %s." % (mmss(p["tong_giay"]), mmss(p["budget_s"])))
+        if p["muc_tieu_da_phu"]:
+            lines.append("Ý trong lịch xem: " + " · ".join(m["label"] for m in p["muc_tieu_da_phu"]))
+        if p["muc_tieu_bat_buoc_con_lai"]:
+            lines.append("Ý bắt buộc ngoài lịch xem: " + " · ".join(m["label"] for m in p["muc_tieu_bat_buoc_con_lai"]))
         if p.get("check"):
             lines.append("Câu tự kiểm (sau đoạn %s): %s" % (p["check"]["code"], p["check"]["hoi"]))
         lines.append("Muốn bỏ đoạn nào hay có thêm thời gian? Nhắn lại số phút mới hoặc video đã xem.")

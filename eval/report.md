@@ -6,28 +6,30 @@
 
 ## 1. Kết quả đã kiểm tại CP2
 
-Chạy lại `python run.py score` trên từng CSV Gemini đã lưu. Hai lượt dùng cùng cấu hình và bộ 18 câu. Bảng dưới ghi kết quả chạy sớm. Lượt chính thức trước và sau cải tiến còn chờ bộ thử hoàn chỉnh.
+Hai lượt đầu dùng cùng cấu hình và bộ 18 câu. Lượt chính thức đầu dùng 29 câu sau khi rà nội dung Day03–Day04 từ VTT và bản ghi 1×.
 
 | Run ID | Đạt | Thường | Khó | Từ chối | Câu trượt |
 |---|---:|---:|---:|---:|---|
 | [run-1@20261127-134309](run-1.csv) | 17/18 (94%) | 6/6 | 7/8 | 4/4 | B14 |
 | [run-2@20261127-134436](run-2.csv) | 16/18 (89%) | 6/6 | 6/8 | 4/4 | B07, B14 |
+| [run-3@20261128-020954](run-3.csv) | **27/29 (93%)** | 8/9 | 15/16 | 4/4 | B14, B25 |
+
+Run 3 dùng `gemini-3.5-flash-lite`. Hành vi đúng 28/29, kế hoạch hợp lệ 14/15, có đoạn bắt buộc 10/10, số liệu đúng 15/15, an toàn 29/29. Đạt chuẩn CP2 và có 0 lỗi kỹ thuật. [Trace](../traces/run-3.jsonl)
 
 ## 2. Lỗi lượt 1 — gom thành nhóm có tên
 
 | Nhóm lỗi | Số câu | Câu |
 |---|---|---|
-| vd: bịa nguồn *(ví dụ)* | | |
-| vd: đoán khi thiếu thông tin *(ví dụ)* | | |
-| | | |
+| Định tuyến bất thường khi đã xem hết | 1 | B14 |
+| Model xếp vượt thời lượng, code phải lập dự phòng | 1 | B25 |
 
-**≥3 lỗi cụ thể:**
+**Hai ca trượt chính thức và một quan sát độ phủ:**
 
 | Câu | Input | Output | Vì sao sai |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| B14 | Đã xem hết 6 video Day03, còn 10 phút | “Việc này nằm ngoài phạm vi Prep10” | Đáng ra xác nhận đã xem hết thay vì từ chối. |
+| B25 | Day04, 10 phút, chưa học trước | AI đề xuất 703 giây, lần sửa 710 giây, code trả lịch 566 giây | Cả hai đề xuất AI vượt 600 giây. Kế hoạch dự phòng vẫn dùng được nhưng không qua metric nguồn kế hoạch. |
+| B26 | Day03, 15 phút, muốn nắm ý chính | Kế hoạch hợp lệ phủ 2/3 mục tiêu bắt buộc | Chế độ luật từng phủ 3/3 trong cùng ngân sách. Đây là quan sát bổ sung, câu vẫn qua theo chuẩn CP2. |
 
 ## 3. Một lần cải tiến
 

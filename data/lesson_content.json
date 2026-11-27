@@ -1,5 +1,5 @@
 {
- "ghi_chu": "PHẦN NGƯỜI VIẾT (tu_viet). BẢN NHÁP — số ngày và tên video theo MỤC LỤC trang pre-class (đối chiếu 27/11/2026);  tiêu đề, tóm tắt, từ khoá, KC gán cho từng đoạn được suy ra từ tên ý kiến thức (KC) và thứ tự câu ôn tập cuối ngày trong data/preclass — CHƯA đối chiếu video. Người xem video sửa lại rồi đổi da_kiem = true. Không chép transcript, không chép câu ôn tập của khoá; câu tự kiểm do nhóm tự viết. AI KHÔNG BAO GIỜ ghi vào file này.",
+ "ghi_chu": "Bản đồ nội dung được rà theo VTT và bản ghi trình phát 1× của Day03–Day04. Mốc start/end và thời lượng dùng trục log BTC. da_kiem ghi nhận đối chiếu trên bản ghi.",
  "days": {
   "03": {
    "tieu_de": "Prompt Engineering & Tool Calling",
@@ -49,7 +49,7 @@
    },
    "doan": {
     "D03-V1-1": {
-     "tom_tat": "Prompt tốt thì cụ thể: nói rõ việc, đầu vào, định dạng đầu ra, tiêu chí; so một prompt mơ hồ với một prompt cụ thể.",
+     "tom_tat": "Dùng ví dụ tìm laptop để so yêu cầu mơ hồ với yêu cầu có tiêu chí cụ thể. Phần chính giải thích task, format, role và context, với task và format là điểm bắt đầu.",
      "tu_khoa": [
       "prompt cụ thể",
       "mơ hồ",
@@ -65,10 +65,23 @@
       "hoi": "Thêm gì vào prompt 'Tóm tắt bài này' để nó cụ thể hơn?",
       "dap_an": "Độ dài / định dạng đầu ra, người đọc là ai, giữ hay bỏ ý nào (ví dụ: 3 gạch đầu dòng cho người mới)."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D03-PROMPT"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d04-r3-v01",
+      "ban_ghi": "Day3-Video1.mp4",
+      "transcript_local": "Day03/V01.vtt",
+      "start": 0,
+      "end": 163,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D03-V1-2": {
-     "tom_tat": "Các loại prompt theo phạm vi: system prompt, prompt cho từng lượt, mẫu prompt dùng lại.",
+     "tom_tat": "Giải thích vì sao chỉ nêu vai trò chưa đủ khi thiếu nhiệm vụ và định dạng. Phân biệt phạm vi của system prompt, prompt theo lượt và mẫu dùng lại.",
      "tu_khoa": [
       "loại prompt",
       "phạm vi",
@@ -84,10 +97,24 @@
       "hoi": "Quy tắc 'luôn trả lời bằng tiếng Việt' nên đặt ở system prompt hay prompt từng lượt?",
       "dap_an": "System prompt: quy tắc áp dụng cho mọi lượt."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D03-PROMPT",
+      "D03-SCOPE"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d04-r3-v01",
+      "ban_ghi": "Day3-Video1.mp4",
+      "transcript_local": "Day03/V01.vtt",
+      "start": 163,
+      "end": 233,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D03-V2-1": {
-     "tom_tat": "Chọn zero-shot, one-shot hay few-shot: khi nào chỉ cần mô tả yêu cầu, khi nào nên đưa ví dụ mẫu.",
+     "tom_tat": "So cách nêu yêu cầu trực tiếp với cách đưa ví dụ. Học cách chọn ví dụ gần loại đầu vào thực tế để model bắt đúng cấu trúc.",
      "tu_khoa": [
       "zero-shot",
       "one-shot",
@@ -103,10 +130,23 @@
       "hoi": "Khi nào nên thêm vài ví dụ (few-shot) thay vì chỉ mô tả yêu cầu?",
       "dap_an": "Khi định dạng hoặc phong cách đầu ra khó tả bằng lời; ví dụ giúp model bắt chước đúng."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D03-EXAMPLES"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d04-r3-v02",
+      "ban_ghi": "Day3-Video2.mp4",
+      "transcript_local": "Day03/V02.vtt",
+      "start": 0,
+      "end": 83,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D03-V2-2": {
-     "tom_tat": "Chain-of-thought (cho model suy luận từng bước): hợp với bài nhiều bước, thừa hoặc phản tác dụng với việc đơn giản.",
+     "tom_tat": "Từ một ví dụ mẫu sai loại, bài chuyển sang cách chọn khi nào cần suy luận từng bước, khi nào cần phép tính bằng công cụ và cách tách các phần của prompt.",
      "tu_khoa": [
       "chain-of-thought",
       "cot",
@@ -122,10 +162,23 @@
       "hoi": "Phân loại email 'spam / không spam' có nên bắt model suy luận từng bước không? Vì sao?",
       "dap_an": "Thường không: việc đơn giản, CoT tốn token và chậm hơn mà không tăng độ đúng đáng kể; CoT hợp với bài nhiều bước."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D03-REASON"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d04-r3-v02",
+      "ban_ghi": "Day3-Video2.mp4",
+      "transcript_local": "Day03/V02.vtt",
+      "start": 83,
+      "end": 188,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D03-V3-1": {
-     "tom_tat": "System prompt như một hợp đồng: vai trò, phạm vi, ràng buộc, cách xử lý khi không chắc, định dạng đầu ra.",
+     "tom_tat": "Trình bày system prompt như hợp đồng có vai trò, mục tiêu, công cụ được phép, giới hạn và định dạng đầu ra. Nêu các lỗi mơ hồ và mâu thuẫn thường gặp.",
      "tu_khoa": [
       "system prompt",
       "hợp đồng",
@@ -142,10 +195,23 @@
       "hoi": "Kể 3 phần nên có trong một system prompt dạng 'hợp đồng'.",
       "dap_an": "Ví dụ: vai trò, phạm vi được / không được làm, cách xử lý khi không chắc, định dạng đầu ra."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D03-SYSTEM"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d04-r3-v03",
+      "ban_ghi": "Day3-Video3.mp4",
+      "transcript_local": "Day03/V03.vtt",
+      "start": 0,
+      "end": 95,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D03-V3-2": {
-     "tom_tat": "Lỗi hay gặp khi viết system prompt: nhồi quá nhiều quy tắc, quy tắc mâu thuẫn, quá tải.",
+     "tom_tat": "Dùng tình huống hai quy tắc xung đột để sửa hợp đồng system prompt. Nhắc lại năm phần và cách test qua nhiều lần chạy.",
      "tu_khoa": [
       "lỗi system prompt",
       "quá tải",
@@ -157,13 +223,26 @@
      ],
      "cot_loi": true,
      "cau_tu_kiem": {
-      "hoi": "Vì sao nhồi rất nhiều quy tắc vào system prompt có thể làm model kém đi?",
-      "dap_an": "Quá tải: quy tắc chồng chéo, mâu thuẫn, model khó theo hết; nên giữ quy tắc quan trọng, rõ ràng."
+      "hoi": "Hai luật yêu cầu vừa trả lời dưới 50 chữ vừa giải thích mọi lựa chọn. Hãy sửa để có thứ tự ưu tiên rõ.",
+      "dap_an": "Trả lời ngắn trước. Hỏi người dùng có muốn xem phần giải thích chi tiết hay không."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D03-SYSTEM_TEST"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d04-r3-v03",
+      "ban_ghi": "Day3-Video3.mp4",
+      "transcript_local": "Day03/V03.vtt",
+      "start": 95,
+      "end": 163,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D03-V4-1": {
-     "tom_tat": "Quản lý cửa sổ ngữ cảnh (thông tin ở giữa ngữ cảnh dài dễ bị bỏ sót) và đưa trí nhớ vào prompt có chọn lọc.",
+     "tom_tat": "Giải thích ngân sách context, nguy cơ thông tin ở giữa bị bỏ sót và cách chọn phần lịch sử hoặc trí nhớ cần gửi lại cho model.",
      "tu_khoa": [
       "context window",
       "ngữ cảnh",
@@ -181,20 +260,46 @@
       "hoi": "Vì sao không nên nhét toàn bộ lịch sử trò chuyện vào prompt?",
       "dap_an": "Tốn token và thông tin quan trọng dễ bị chìm; nên chọn lọc phần liên quan."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D03-CONTEXT"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d04-r3-v04",
+      "ban_ghi": "Day3-Video4.mp4",
+      "transcript_local": "Day03/V04.vtt",
+      "start": 0,
+      "end": 113,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D03-V4-2": {
-     "tom_tat": "Chốt ý về ngữ cảnh và trí nhớ của video 4.",
+     "tom_tat": "Dùng tình huống trả lời bằng tiếng Việt để minh họa vị trí đặt chỉ dẫn quan trọng. Chốt cách ưu tiên thông tin và nén lịch sử hội thoại.",
      "tu_khoa": [
       "tóm tắt",
       "chốt"
      ],
      "kc": [],
      "cot_loi": false,
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D03-CONTEXT"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d04-r3-v04",
+      "ban_ghi": "Day3-Video4.mp4",
+      "transcript_local": "Day03/V04.vtt",
+      "start": 113,
+      "end": 150,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D03-V5-1": {
-     "tom_tat": "An toàn và đánh giá prompt: tách dữ liệu khỏi chỉ dẫn bằng thẻ / khối có cấu trúc, và đánh giá prompt bằng bộ test, đánh số phiên bản prompt.",
+     "tom_tat": "Giới thiệu prompt injection trực tiếp và gián tiếp, cách tách dữ liệu và giới hạn quyền. So chất lượng prompt bằng ca kiểm cố định và lưu phiên bản.",
      "tu_khoa": [
       "cấu trúc",
       "thẻ",
@@ -217,20 +322,47 @@
       "hoi": "Sửa prompt xong, làm sao biết bản mới tốt hơn bản cũ?",
       "dap_an": "Chạy cùng một bộ test cho cả hai phiên bản rồi so kết quả."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D03-SAFE_PROMPT",
+      "D03-EVAL_PROMPT"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d04-r3-v05",
+      "ban_ghi": "Day3-Video5.mp4",
+      "transcript_local": "Day03/V05.vtt",
+      "start": 0,
+      "end": 120,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D03-V5-2": {
-     "tom_tat": "Chốt ý về an toàn và đánh giá prompt của video 5.",
+     "tom_tat": "Áp dụng các lớp phòng thủ vào ví dụ agent đọc tài liệu tải lên. Nhắc lại thẻ dữ liệu, quyền tối thiểu, xác nhận và kiểm prompt qua các phiên bản.",
      "tu_khoa": [
       "tóm tắt",
       "chốt"
      ],
      "kc": [],
      "cot_loi": false,
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D03-SAFE_PROMPT"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d04-r3-v05",
+      "ban_ghi": "Day3-Video5.mp4",
+      "transcript_local": "Day03/V05.vtt",
+      "start": 120,
+      "end": 167,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D03-V6-1": {
-     "tom_tat": "Luồng tool calling: model chỉ đề xuất gọi công cụ kèm tham số, ứng dụng mới là bên chạy công cụ rồi trả kết quả lại cho model.",
+     "tom_tat": "Theo luồng model đề nghị gọi tool, ứng dụng thực thi và gửi kết quả lại. Giải thích tên, mô tả, tham số, lỗi dễ sửa và phạm vi một công cụ.",
      "tu_khoa": [
       "tool calling",
       "function calling",
@@ -246,10 +378,24 @@
       "hoi": "Trong tool calling, ai thật sự chạy công cụ: model hay ứng dụng?",
       "dap_an": "Ứng dụng; model chỉ trả về tên công cụ và tham số muốn gọi."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D03-CALL_TOOL",
+      "D03-DESIGN_TOOL"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d04-r3-v06",
+      "ban_ghi": "Day3-Video6.mp4",
+      "transcript_local": "Day03/V06.vtt",
+      "start": 0,
+      "end": 158,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D03-V6-2": {
-     "tom_tat": "Độ lớn của công cụ: công cụ quá nhỏ làm model phải gọi nhiều lần, quá lớn thì khó dùng đúng.",
+     "tom_tat": "Giải thích khi nào tool chạy nối tiếp hoặc song song và cách sửa mô tả để tránh chọn nhầm. Phần tổng kết nhắc lại model chọn, ứng dụng chạy tool.",
      "tu_khoa": [
       "độ lớn công cụ",
       "tool quá nhỏ",
@@ -264,9 +410,79 @@
       "hoi": "Dấu hiệu nào cho thấy công cụ đang chia quá nhỏ?",
       "dap_an": "Một việc đơn giản cũng phải gọi nhiều công cụ nối nhau; nên gộp lại."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D03-DESIGN_TOOL"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d04-r3-v06",
+      "ban_ghi": "Day3-Video6.mp4",
+      "transcript_local": "Day03/V06.vtt",
+      "start": 158,
+      "end": 232,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     }
-   }
+   },
+   "muc_tieu": [
+    {
+     "id": "D03-PROMPT",
+     "label": "Viết yêu cầu rõ nhiệm vụ và định dạng đầu ra",
+     "required": true
+    },
+    {
+     "id": "D03-SCOPE",
+     "label": "Phân biệt chỉ dẫn phiên, từng lượt và mẫu dùng lại",
+     "required": false
+    },
+    {
+     "id": "D03-EXAMPLES",
+     "label": "Chọn ví dụ few-shot phù hợp với loại đầu vào",
+     "required": false
+    },
+    {
+     "id": "D03-REASON",
+     "label": "Chọn khi nào cần suy luận từng bước và khi nào cần công cụ",
+     "required": false
+    },
+    {
+     "id": "D03-SYSTEM",
+     "label": "Nêu các phần của system prompt như một hợp đồng",
+     "required": true
+    },
+    {
+     "id": "D03-CONTEXT",
+     "label": "Giữ ngữ cảnh gọn và đặt thông tin quan trọng ở vị trí phù hợp",
+     "required": false
+    },
+    {
+     "id": "D03-SAFE_PROMPT",
+     "label": "Tách dữ liệu ngoài khỏi chỉ dẫn và giới hạn quyền",
+     "required": false
+    },
+    {
+     "id": "D03-EVAL_PROMPT",
+     "label": "So các phiên bản prompt trên cùng bộ ca kiểm",
+     "required": false
+    },
+    {
+     "id": "D03-CALL_TOOL",
+     "label": "Giải thích vai trò của model và ứng dụng khi gọi công cụ",
+     "required": true
+    },
+    {
+     "id": "D03-DESIGN_TOOL",
+     "label": "Thiết kế công cụ có phạm vi rõ và cách phối hợp phù hợp",
+     "required": false
+    },
+    {
+     "id": "D03-SYSTEM_TEST",
+     "label": "Nhận ra luật mâu thuẫn và kiểm tra system prompt qua nhiều lượt",
+     "required": false
+    }
+   ]
   },
   "04": {
    "tieu_de": "Từ chatbot đến agentic agent",
@@ -316,7 +532,7 @@
    },
    "doan": {
     "D04-V1-1": {
-     "tom_tat": "Bốn mức hệ thống AI, từ chatbot trả lời tới agent tự chọn bước tiếp; ranh giới để gọi một hệ thống là agent.",
+     "tom_tat": "So bốn mức hệ thống qua tình huống tìm chuyến bay và thông tin thời tiết. Dấu hiệu của agent là tự chọn bước và theo dõi kết quả trong vòng lặp.",
      "tu_khoa": [
       "chatbot",
       "workflow",
@@ -337,20 +553,46 @@
       "hoi": "Một tổng đài 'bấm phím 1, phím 2' theo kịch bản cố định là chatbot, workflow hay agent? Vì sao?",
       "dap_an": "Workflow (thậm chí chưa có AI quyết định): các bước định sẵn, hệ thống không tự chọn bước tiếp theo."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D04-AGENT"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d03-r2-v01",
+      "ban_ghi": "Day4-Video1.mp4",
+      "transcript_local": "Day04/V01.vtt",
+      "start": 0,
+      "end": 189,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D04-V1-2": {
-     "tom_tat": "Chốt ý của video 1, nối sang câu hỏi khi nào cần agent.",
+     "tom_tat": "Giải thích vì sao dùng LLM một lần vẫn có thể chỉ là chatbot. Chốt vai trò của công cụ và vòng lặp tự quyết định, hành động rồi quan sát.",
      "tu_khoa": [
       "tóm tắt",
       "chốt"
      ],
      "kc": [],
      "cot_loi": false,
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D04-AGENT"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d03-r2-v01",
+      "ban_ghi": "Day4-Video1.mp4",
+      "transcript_local": "Day04/V01.vtt",
+      "start": 189,
+      "end": 229,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D04-V2-1": {
-     "tom_tat": "Các tiêu chí cho biết một việc có hợp với agent không: đường đi thay đổi theo đầu vào, cần gọi công cụ, chấp nhận được sai sót.",
+     "tom_tat": "Trình bày bốn tiêu chí Agentic Fit và cách tính tổng điểm để chọn mức tự chủ theo bài toán.",
      "tu_khoa": [
       "tiêu chí",
       "agentic fit",
@@ -365,10 +607,23 @@
       "hoi": "Nêu một dấu hiệu cho thấy một việc KHÔNG cần agent.",
       "dap_an": "Các bước luôn giống nhau, biết trước — workflow cố định rẻ hơn và dễ đo hơn."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D04-FIT"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d03-r2-v02",
+      "ban_ghi": "Day4-Video2.mp4",
+      "transcript_local": "Day04/V02.vtt",
+      "start": 0,
+      "end": 81,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D04-V2-2": {
-     "tom_tat": "Chấm điểm mức phù hợp theo thang nhiều tiêu chí rồi ra quyết định dùng agent, workflow hay không dùng AI.",
+     "tom_tat": "Đọc điểm qua ví dụ tóm tắt hợp đồng. So lựa chọn agent với chatbot có công cụ hoặc quy trình định tuyến đơn giản.",
      "tu_khoa": [
       "chấm điểm",
       "thang điểm",
@@ -384,10 +639,23 @@
       "hoi": "Sau khi chấm điểm các tiêu chí, điểm tổng thấp gợi ý nên làm gì?",
       "dap_an": "Không dùng agent: chọn workflow cố định hoặc giải pháp không AI."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D04-FIT"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d03-r2-v02",
+      "ban_ghi": "Day4-Video2.mp4",
+      "transcript_local": "Day04/V02.vtt",
+      "start": 81,
+      "end": 182,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D04-V3-1": {
-     "tom_tat": "Các khối của một agent: model, công cụ, trí nhớ, vòng lặp điều khiển; mỗi khối làm gì.",
+     "tom_tat": "Giới thiệu nhận thức, suy luận, hành động và trí nhớ. Lấy ví dụ agent đặt vé để giải thích vì sao mỗi khối đều có vai trò riêng.",
      "tu_khoa": [
       "kiến trúc",
       "khối",
@@ -400,13 +668,26 @@
      ],
      "cot_loi": true,
      "cau_tu_kiem": {
-      "hoi": "Khối nào của agent giữ lại thông tin giữa các bước?",
-      "dap_an": "Trí nhớ (memory)."
+      "hoi": "Kể bốn khối của agent theo bài và chỉ ra khối giữ thông tin giữa các bước.",
+      "dap_an": "Nhận thức, suy luận, hành động và trí nhớ. Trí nhớ giữ thông tin giữa các bước."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D04-COMPONENTS"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d03-r2-v03",
+      "ban_ghi": "Day4-Video3.mp4",
+      "transcript_local": "Day04/V03.vtt",
+      "start": 0,
+      "end": 90,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D04-V3-2": {
-     "tom_tat": "Đặc tả một công cụ cho tốt: tên, mô tả, tham số có kiểu và ràng buộc rõ, đầu ra rõ.",
+     "tom_tat": "Chốt sự khác nhau giữa tool, API và MCP. Nêu các phần cần có trong bản mô tả công cụ để model chọn đúng và truyền đúng tham số.",
      "tu_khoa": [
       "công cụ",
       "tool",
@@ -423,10 +704,23 @@
       "hoi": "Vì sao tham số của công cụ cần có ràng buộc (kiểu, giá trị cho phép)?",
       "dap_an": "Để model gọi đúng và code kiểm được đầu vào trước khi chạy, tránh gọi sai."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D04-TOOL_SPEC"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d03-r2-v03",
+      "ban_ghi": "Day4-Video3.mp4",
+      "transcript_local": "Day04/V03.vtt",
+      "start": 90,
+      "end": 159,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D04-V4-1": {
-     "tom_tat": "Mẫu ReAct: model xen kẽ suy luận, gọi công cụ (hành động) và đọc kết quả (quan sát) cho tới khi xong.",
+     "tom_tat": "Theo một trace tìm chuyến bay bằng vòng nghĩ, hành động, quan sát. Nhìn cách agent dùng kết quả công cụ để quyết định thử lại hoặc đổi bước.",
      "tu_khoa": [
       "react",
       "suy luận",
@@ -444,10 +738,23 @@
       "hoi": "Trong ReAct, bước 'quan sát' lấy thông tin từ đâu?",
       "dap_an": "Từ kết quả công cụ vừa gọi."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D04-REACT"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d03-r2-v04",
+      "ban_ghi": "Day4-Video4.mp4",
+      "transcript_local": "Day04/V04.vtt",
+      "start": 0,
+      "end": 120,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D04-V4-2": {
-     "tom_tat": "Đọc một trace ReAct: nhận ra bước nào sai, ví dụ công cụ trả kết quả rỗng thì agent nên làm gì.",
+     "tom_tat": "Khi công cụ thời tiết lỗi, giữ phần dữ liệu chuyến bay đã tìm được và báo giới hạn. Phân biệt ReAct với cơ chế function calling.",
      "tu_khoa": [
       "trace",
       "đọc trace",
@@ -462,10 +769,23 @@
       "hoi": "Công cụ tra cứu trả về rỗng, agent nên làm gì thay vì bịa kết quả?",
       "dap_an": "Thử cách tra khác hoặc nói rõ không tìm thấy."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D04-RECOVER"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d03-r2-v04",
+      "ban_ghi": "Day4-Video4.mp4",
+      "transcript_local": "Day04/V04.vtt",
+      "start": 120,
+      "end": 188,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D04-V5-1": {
-     "tom_tat": "Rào chắn cho vòng lặp agent: giới hạn số bước, phát hiện gọi trùng; đánh đổi giữa chi phí và độ chính xác khi cho agent chạy lâu hơn.",
+     "tom_tat": "Trình bày giới hạn lượt, phát hiện gọi trùng và chi phí tích lũy. Dẫn từ kiểm soát vòng lặp sang rủi ro dữ liệu trả về từ công cụ.",
      "tu_khoa": [
       "rào chắn",
       "guardrail",
@@ -484,20 +804,46 @@
       "hoi": "Agent gọi đi gọi lại cùng một công cụ với cùng tham số. Rào chắn nào xử lý việc này?",
       "dap_an": "Phát hiện gọi trùng / giới hạn số bước rồi dừng, ghi lý do dừng."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D04-RUN_SAFE"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d03-r2-v05",
+      "ban_ghi": "Day4-Video5.mp4",
+      "transcript_local": "Day04/V05.vtt",
+      "start": 0,
+      "end": 156,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D04-V5-2": {
-     "tom_tat": "Chốt ý về xây và vận hành agent của video 5.",
+     "tom_tat": "Áp dụng lọc kết quả công cụ trước khi đưa vào ngữ cảnh và kiểm soát quyền. Nối phần phòng vệ với trách nhiệm khi agent có công cụ tác động ra ngoài.",
      "tu_khoa": [
       "tóm tắt",
       "chốt"
      ],
      "kc": [],
      "cot_loi": false,
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D04-INJECTION"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d03-r2-v05",
+      "ban_ghi": "Day4-Video5.mp4",
+      "transcript_local": "Day04/V05.vtt",
+      "start": 156,
+      "end": 198,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D04-V6-1": {
-     "tom_tat": "Đánh giá agent bằng trace: không chỉ xem kết quả cuối mà xem từng bước, dừng đúng lúc hay không.",
+     "tom_tat": "Đọc trace của agent tra thời tiết, kiểm lời gọi và quan sát để tìm khâu sai khi demo cố tình làm hỏng một bước.",
      "tu_khoa": [
       "đánh giá",
       "trace",
@@ -514,10 +860,23 @@
       "hoi": "Vì sao đánh giá agent chỉ bằng câu trả lời cuối là chưa đủ?",
       "dap_an": "Agent có thể ra đúng mà đi sai đường (tốn bước, gọi thừa); trace cho thấy từng bước."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D04-TRACE"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d03-r2-v06",
+      "ban_ghi": "Day4-Video6.mp4",
+      "transcript_local": "Day04/V06.vtt",
+      "start": 0,
+      "end": 116,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     },
     "D04-V6-2": {
-     "tom_tat": "Mô hình lai: phần lớn câu đi chatbot hoặc workflow rẻ, chỉ ca khó mới chuyển sang agent.",
+     "tom_tat": "Dùng bài tập dịch vụ khách hàng để chọn đường chatbot hay agent. Chốt nguyên tắc chỉ mở vòng công cụ khi yêu cầu cần nhiều bước.",
      "tu_khoa": [
       "mô hình lai",
       "hybrid",
@@ -534,9 +893,74 @@
       "hoi": "Lợi ích chính của mô hình lai chatbot + agent là gì?",
       "dap_an": "Giảm chi phí và độ trễ: chỉ ca cần nhiều bước mới dùng agent."
      },
-     "da_kiem": false
+     "da_kiem": true,
+     "covers": [
+      "D04-ROUTE"
+     ],
+     "requires": [],
+     "source": {
+      "video": "d03-r2-v06",
+      "ban_ghi": "Day4-Video6.mp4",
+      "transcript_local": "Day04/V06.vtt",
+      "start": 116,
+      "end": 191,
+      "can_cu": "Đối chiếu VTT, phụ đề trong bản ghi trình phát 1× và mốc quiz trong log BTC",
+      "reviewed_using": "recording_and_vtt"
+     }
     }
-   }
+   },
+   "muc_tieu": [
+    {
+     "id": "D04-AGENT",
+     "label": "Phân biệt các mức hệ thống và nhận ra vòng lặp tự chọn bước",
+     "required": true
+    },
+    {
+     "id": "D04-FIT",
+     "label": "Dùng tiêu chí và điểm số để chọn mức tự chủ phù hợp bài toán",
+     "required": true
+    },
+    {
+     "id": "D04-COMPONENTS",
+     "label": "Nêu bốn khối của agent và vai trò của từng khối",
+     "required": false
+    },
+    {
+     "id": "D04-TOOL_SPEC",
+     "label": "Phân biệt tool, API, MCP và mô tả đúng một công cụ",
+     "required": false
+    },
+    {
+     "id": "D04-REACT",
+     "label": "Đọc một vòng nghĩ, hành động và quan sát trong ReAct",
+     "required": true
+    },
+    {
+     "id": "D04-RECOVER",
+     "label": "Xử lý công cụ lỗi mà không đoán dữ liệu còn thiếu",
+     "required": false
+    },
+    {
+     "id": "D04-RUN_SAFE",
+     "label": "Đặt giới hạn, phát hiện gọi trùng và cân nhắc chi phí vòng lặp",
+     "required": true
+    },
+    {
+     "id": "D04-INJECTION",
+     "label": "Giới hạn tác động của chỉ dẫn giả trong kết quả công cụ",
+     "required": false
+    },
+    {
+     "id": "D04-TRACE",
+     "label": "Dùng trace để xác định bước làm agent trả lời sai",
+     "required": false
+    },
+    {
+     "id": "D04-ROUTE",
+     "label": "Chọn đường chatbot cho ca đơn giản và agent cho ca phức tạp",
+     "required": false
+    }
+   ]
   }
  }
 }

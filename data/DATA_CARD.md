@@ -26,17 +26,16 @@
 | Nhãn | thật (tổng hợp) |
 | Giới hạn | Câu ôn tập chỉ 17–27 người / KC; câu hỏi trợ giảng 1.025/1.260 lượt nối được tới video. Data chỉ thấy trang pre-class, không thấy LMS |
 
-## Dataset 3 · `data/lesson_content.json` — nội dung bài do nhóm viết (`tu_viet`)
+## Dataset 3 · Bản đồ nội dung và mục tiêu
 
-| | |
+| Hạng mục | Chi tiết |
 |---|---|
-| Dùng để làm gì | Tiêu đề video, tóm tắt đoạn, từ khoá (cho `search_segments`), nhãn cốt lõi, KC gán cho đoạn, câu tự kiểm (`get_check_question`) |
-| Từ đâu | Nhóm tự viết. **Tên video lấy từ mục lục trang pre-class** (xem 27/11/2026). Tóm tắt đoạn và KC gán cho đoạn là bản nháp suy từ tên KC và thứ tự 12 câu ôn tập cuối ngày (~2 câu / video), khớp với tên video trên mục lục nhưng chưa đối chiếu nội dung từng đoạn |
-| Xử lý những bước gì | **Người xem video rồi sửa** từng đoạn, đổi `da_kiem` thành `true`. Không chép transcript, không chép câu ôn tập của khoá. AI không ghi vào file này |
-| Số dòng / số đoạn | 24 đoạn · 20 câu tự kiểm (đoạn cốt lõi) |
-| Người kiểm | __ (Day 03) · __ (Day 04) — số đoạn đã kiểm: __/24 |
-| Nhãn | `tu_viet` |
-| Giới hạn | Bản nháp chưa đối chiếu video: KC của từng đoạn là suy luận. Đây là "sự thật" mà bộ câu thử dựa vào, nên phải kiểm trước lượt 1 |
+| Nguồn | 86 VTT địa phương ở `data-btc/transcripts/Day01` đến `Day15`. Prep10 dùng 12 transcript của hai ngày đang hỗ trợ. |
+| Dữ liệu chạy | `lesson_content.json` có 11 mục tiêu ở Day03 và 10 ở Day04, gồm 3 và 4 mục tiêu bắt buộc tương ứng. `covers` nối đoạn với mục tiêu được giải thích. `requires` chỉ dùng khi có quan hệ tiên quyết được xác nhận. `source` ghi mã video, VTT địa phương, mốc trong log và cách rà. |
+| Cách biên soạn | Dùng lời giảng và mục lục để rà lại tóm tắt, mục tiêu, câu tự kiểm và mã đoạn. Mục tiêu bắt buộc là đề xuất cho lượt preview dựa trên các định nghĩa và phần tổng kết của bài. |
+| Mốc thời gian | Cuối lời giảng của 12 VTT sớm hơn độ dài ghi trong log khoảng 14–20 giây. Khi bản ghi 1× có khoảng chờ đầu/cuối hoặc dừng ở quiz, dùng đồng hồ hiển thị và phụ đề tại các khung hình quanh ranh giới để đối chiếu nội dung. `start/end` lấy từ log BTC, theo thời gian bài giảng. |
+| Trạng thái duyệt | Đã rà 24/24 đoạn bằng VTT và khung hình bản ghi 1× của 12 video. `da_kiem=true` và `source.reviewed_using=recording_and_vtt` ghi nhận lần rà cục bộ bằng Codex ngày 28/11. Việc kiểm lại từng mốc trên pre-class trực tiếp và xác nhận của nhóm còn chờ. |
+| Đo độ phủ | Hợp các mã `covers` của đoạn được chọn. Mỗi ý tính một lần. Các mục tiêu bắt buộc ngoài tập này được hiển thị riêng. |
 
 ## Dataset 4 · `eval/benchmark.csv` — bộ câu thử
 

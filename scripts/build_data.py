@@ -32,6 +32,8 @@ except Exception:
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data-btc", "preclass")
+with open(os.path.join(ROOT, "data", "lesson_content.json"), encoding="utf-8") as f:
+    CONTENT = json.load(f)["days"]
 # Số ngày THEO MỤC LỤC trang pre-class (học viên thấy và gọi như vậy) → mã ngày trong data (program-dayNN, video dNN-…).
 # Hai số này lệch nhau ở D03/D04: mục lục D03 "Prompt Engineering & Tool Calling" = data program-day04;
 # mục lục D04 "Từ chatbot đến agentic agent" = data program-day03 (đối chiếu tên + thời lượng 6 bài giảng
@@ -136,7 +138,8 @@ for day in DAYS:
             if s["co_cau_hoi_giua"]:
                 sig["gap_cau_hoi_giua"] = int(qd[qd.q == quiz["question_id"]].hv.nunique())
             signals["doan"][s["code"]] = sig
-        dstruct["videos"].append({"video": vid, "so": n, "giay": round(dur), "cau_hoi_giua": quiz,
+        title = CONTENT.get(day, {}).get("videos", {}).get(str(n), {}).get("tieu_de", "")
+        dstruct["videos"].append({"video": vid, "so": n, "tieu_de": title, "giay": round(dur), "cau_hoi_giua": quiz,
                                   "nguoi_mo": int(L[(L.type == "video_opened") & (L.video == vid)].hv.nunique()),
                                   "doan": segs})
     structure["days"][day] = dstruct

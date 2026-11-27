@@ -97,6 +97,14 @@ function renderStage() {
     el("div", "note", "Lối tắt dựa trên tín hiệu của học viên khoá này — không thay cho bài đầy đủ." + (gone.length ? " Đã loại " + gone.join(" · ") + "." : ""))));
   if (p.nguon === "code_du_phong") stage.append(el("div", "warn", "Kế hoạch dự phòng: AI chưa đưa ra kế hoạch hợp lệ sau 2 lần, nên code xếp theo hạng ưu tiên."));
   if (p.loi_mo_dau) stage.append(el("p", "lead", p.loi_mo_dau));
+  const covered = p.muc_tieu_da_phu || [];
+  const remaining = p.muc_tieu_bat_buoc_con_lai || [];
+  if (covered.length || remaining.length) {
+    const goals = el("div", "card summary");
+    if (covered.length) goals.append(el("strong", null, "Ý trong lịch xem"), el("ul", null, ...covered.map((m) => el("li", null, m.label))));
+    if (remaining.length) goals.append(el("strong", null, "Ý bắt buộc ngoài lịch xem"), el("ul", null, ...remaining.map((m) => el("li", null, m.label))));
+    stage.append(goals);
+  }
 
   const toc = el("div", "card toc", el("div", "toc-head", el("span", "code", "D" + k.day), el("span", "name", "Lịch xem trước buổi"), el("span", "count", `${p.items.length} đoạn`)));
   const firstOpen = p.items.find((it) => !S.done.has(it.code));
