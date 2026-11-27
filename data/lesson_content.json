@@ -1,0 +1,75 @@
+{
+ "ghi_chu": "PHẦN NGƯỜI VIẾT (tu_viet). BẢN NHÁP: tiêu đề, tóm tắt, từ khoá, KC gán cho từng đoạn được suy ra từ tên ý kiến thức (KC) và thứ tự câu ôn tập cuối ngày trong data/preclass — CHƯA đối chiếu video. Người xem video sửa lại rồi đổi da_kiem = true. Không chép transcript, không chép câu ôn tập của khoá; câu tự kiểm do nhóm tự viết. AI KHÔNG BAO GIỜ ghi vào file này.",
+ "days": {
+  "03": {
+   "tieu_de": "Từ chatbot đến agent",
+   "videos": {
+    "1": {"tieu_de": "Phổ hệ thống AI: chatbot, workflow, agent", "kc": ["ai_system_spectrum_classification", "agent_boundary_condition"]},
+    "2": {"tieu_de": "Khi nào thật sự cần agent", "kc": ["agentic_fit_criteria", "agentic_fit_scoring_decision"]},
+    "3": {"tieu_de": "Các khối của một agent và đặc tả công cụ", "kc": ["agent_architecture_components", "well_defined_tool_specification"]},
+    "4": {"tieu_de": "Vòng lặp ReAct: suy luận, hành động, quan sát", "kc": ["react_reasoning_acting_pattern", "react_trace_interpretation"]},
+    "5": {"tieu_de": "Rào chắn vòng lặp và chi phí của agent", "kc": ["agent_loop_guardrails", "agent_cost_accuracy_tradeoff"]},
+    "6": {"tieu_de": "Đánh giá agent bằng trace, mô hình lai", "kc": ["trace_based_agent_evaluation", "hybrid_chatbot_agent_routing"]}
+   },
+   "doan": {
+    "D03-V1-1": {"tom_tat": "Xếp một hệ thống AI vào phổ: chatbot trả lời, workflow có bước định sẵn, agent tự chọn bước tiếp; ranh giới để gọi một hệ thống là agent.", "tu_khoa": ["chatbot", "workflow", "agent", "phổ", "phân loại", "ranh giới", "đâu là agent"], "kc": ["ai_system_spectrum_classification", "agent_boundary_condition"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Một tổng đài 'bấm phím 1, phím 2' theo kịch bản cố định là chatbot, workflow hay agent? Vì sao?", "dap_an": "Workflow (thậm chí chưa có AI quyết định): các bước định sẵn, hệ thống không tự chọn bước tiếp theo."}, "da_kiem": false},
+    "D03-V1-2": {"tom_tat": "Chốt ý của video 1, nối sang câu hỏi khi nào cần agent.", "tu_khoa": ["tóm tắt", "chốt"], "kc": [], "cot_loi": false, "da_kiem": false},
+    "D03-V2-1": {"tom_tat": "Các tiêu chí cho biết một việc có hợp với agent không: đường đi thay đổi theo đầu vào, cần gọi công cụ, chấp nhận được sai sót.", "tu_khoa": ["tiêu chí", "agentic fit", "phù hợp", "khi nào dùng agent"], "kc": ["agentic_fit_criteria"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Nêu một dấu hiệu cho thấy một việc KHÔNG cần agent.", "dap_an": "Các bước luôn giống nhau, biết trước — workflow cố định rẻ hơn và dễ đo hơn."}, "da_kiem": false},
+    "D03-V2-2": {"tom_tat": "Chấm điểm mức phù hợp theo thang nhiều tiêu chí rồi ra quyết định dùng agent, workflow hay không dùng AI.", "tu_khoa": ["chấm điểm", "thang điểm", "tổng điểm", "quyết định", "scoring"], "kc": ["agentic_fit_scoring_decision"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Sau khi chấm điểm các tiêu chí, điểm tổng thấp gợi ý nên làm gì?", "dap_an": "Không dùng agent: chọn workflow cố định hoặc giải pháp không AI."}, "da_kiem": false},
+    "D03-V3-1": {"tom_tat": "Các khối của một agent: model, công cụ, trí nhớ, vòng lặp điều khiển; mỗi khối làm gì.", "tu_khoa": ["kiến trúc", "khối", "trí nhớ", "memory", "thành phần agent"], "kc": ["agent_architecture_components"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Khối nào của agent giữ lại thông tin giữa các bước?", "dap_an": "Trí nhớ (memory)."}, "da_kiem": false},
+    "D03-V3-2": {"tom_tat": "Đặc tả một công cụ cho tốt: tên, mô tả, tham số có kiểu và ràng buộc rõ, đầu ra rõ.", "tu_khoa": ["công cụ", "tool", "đặc tả", "tham số", "ràng buộc", "schema"], "kc": ["well_defined_tool_specification"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Vì sao tham số của công cụ cần có ràng buộc (kiểu, giá trị cho phép)?", "dap_an": "Để model gọi đúng và code kiểm được đầu vào trước khi chạy, tránh gọi sai."}, "da_kiem": false},
+    "D03-V4-1": {"tom_tat": "Mẫu ReAct: model xen kẽ suy luận, gọi công cụ (hành động) và đọc kết quả (quan sát) cho tới khi xong.", "tu_khoa": ["react", "suy luận", "hành động", "quan sát", "reasoning", "acting", "observation"], "kc": ["react_reasoning_acting_pattern"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Trong ReAct, bước 'quan sát' lấy thông tin từ đâu?", "dap_an": "Từ kết quả công cụ vừa gọi."}, "da_kiem": false},
+    "D03-V4-2": {"tom_tat": "Đọc một trace ReAct: nhận ra bước nào sai, ví dụ công cụ trả kết quả rỗng thì agent nên làm gì.", "tu_khoa": ["trace", "đọc trace", "kết quả rỗng", "lỗi bước"], "kc": ["react_trace_interpretation"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Công cụ tra cứu trả về rỗng, agent nên làm gì thay vì bịa kết quả?", "dap_an": "Thử cách tra khác hoặc nói rõ không tìm thấy."}, "da_kiem": false},
+    "D03-V5-1": {"tom_tat": "Rào chắn cho vòng lặp agent: giới hạn số bước, phát hiện gọi trùng; đánh đổi giữa chi phí và độ chính xác khi cho agent chạy lâu hơn.", "tu_khoa": ["rào chắn", "guardrail", "giới hạn bước", "gọi trùng", "vòng lặp", "chi phí", "đánh đổi"], "kc": ["agent_loop_guardrails", "agent_cost_accuracy_tradeoff"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Agent gọi đi gọi lại cùng một công cụ với cùng tham số. Rào chắn nào xử lý việc này?", "dap_an": "Phát hiện gọi trùng / giới hạn số bước rồi dừng, ghi lý do dừng."}, "da_kiem": false},
+    "D03-V5-2": {"tom_tat": "Chốt ý về chi phí và rào chắn của video 5.", "tu_khoa": ["tóm tắt", "chốt"], "kc": [], "cot_loi": false, "da_kiem": false},
+    "D03-V6-1": {"tom_tat": "Đánh giá agent bằng trace: không chỉ xem kết quả cuối mà xem từng bước, dừng đúng lúc hay không.", "tu_khoa": ["đánh giá", "trace", "eval", "dừng đúng lúc"], "kc": ["trace_based_agent_evaluation"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Vì sao đánh giá agent chỉ bằng câu trả lời cuối là chưa đủ?", "dap_an": "Agent có thể ra đúng mà đi sai đường (tốn bước, gọi thừa); trace cho thấy từng bước."}, "da_kiem": false},
+    "D03-V6-2": {"tom_tat": "Mô hình lai: phần lớn câu đi chatbot hoặc workflow rẻ, chỉ ca khó mới chuyển sang agent.", "tu_khoa": ["mô hình lai", "hybrid", "định tuyến", "routing", "chuyển"], "kc": ["hybrid_chatbot_agent_routing"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Lợi ích chính của mô hình lai chatbot + agent là gì?", "dap_an": "Giảm chi phí và độ trễ: chỉ ca cần nhiều bước mới dùng agent."}, "da_kiem": false}
+   }
+  },
+  "04": {
+   "tieu_de": "Prompt engineering và tool calling",
+   "videos": {
+    "1": {"tieu_de": "Prompt cụ thể và các loại prompt", "kc": ["prompt_quality_specificity", "prompt_scope_types"]},
+    "2": {"tieu_de": "Zero/one/few-shot và chain-of-thought", "kc": ["zero_one_few_shot_selection", "cot_task_fit"]},
+    "3": {"tieu_de": "System prompt như một hợp đồng", "kc": ["system_prompt_contract", "system_prompt_antipatterns"]},
+    "4": {"tieu_de": "Cửa sổ ngữ cảnh và trí nhớ", "kc": ["context_window_management", "memory_injection"]},
+    "5": {"tieu_de": "Prompt có cấu trúc, kiểm thử và phiên bản prompt", "kc": ["structured_prompting", "prompt_evaluation_versioning"]},
+    "6": {"tieu_de": "Luồng tool calling và độ lớn của công cụ", "kc": ["tool_calling_flow", "tool_granularity"]}
+   },
+   "doan": {
+    "D04-V1-1": {"tom_tat": "Prompt tốt thì cụ thể: nói rõ việc, đầu vào, định dạng đầu ra, tiêu chí; so một prompt mơ hồ với một prompt cụ thể.", "tu_khoa": ["prompt cụ thể", "mơ hồ", "rõ ràng", "định dạng đầu ra", "specific"], "kc": ["prompt_quality_specificity"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Thêm gì vào prompt 'Tóm tắt bài này' để nó cụ thể hơn?", "dap_an": "Độ dài / định dạng đầu ra, người đọc là ai, giữ hay bỏ ý nào (ví dụ: 3 gạch đầu dòng cho người mới)."}, "da_kiem": false},
+    "D04-V1-2": {"tom_tat": "Các loại prompt theo phạm vi: system prompt, prompt cho từng lượt, mẫu prompt dùng lại.", "tu_khoa": ["loại prompt", "phạm vi", "system", "user prompt", "template"], "kc": ["prompt_scope_types"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Quy tắc 'luôn trả lời bằng tiếng Việt' nên đặt ở system prompt hay prompt từng lượt?", "dap_an": "System prompt: quy tắc áp dụng cho mọi lượt."}, "da_kiem": false},
+    "D04-V2-1": {"tom_tat": "Chọn zero-shot, one-shot hay few-shot: khi nào chỉ cần mô tả yêu cầu, khi nào nên đưa ví dụ mẫu.", "tu_khoa": ["zero-shot", "one-shot", "few-shot", "ví dụ mẫu", "ví dụ"], "kc": ["zero_one_few_shot_selection"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Khi nào nên thêm vài ví dụ (few-shot) thay vì chỉ mô tả yêu cầu?", "dap_an": "Khi định dạng hoặc phong cách đầu ra khó tả bằng lời; ví dụ giúp model bắt chước đúng."}, "da_kiem": false},
+    "D04-V2-2": {"tom_tat": "Chain-of-thought (cho model suy luận từng bước): hợp với bài nhiều bước, thừa hoặc phản tác dụng với việc đơn giản.", "tu_khoa": ["chain-of-thought", "cot", "suy luận từng bước", "step by step", "reasoning"], "kc": ["cot_task_fit"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Phân loại email 'spam / không spam' có nên bắt model suy luận từng bước không? Vì sao?", "dap_an": "Thường không: việc đơn giản, CoT tốn token và chậm hơn mà không tăng độ đúng đáng kể; CoT hợp với bài nhiều bước."}, "da_kiem": false},
+    "D04-V3-1": {"tom_tat": "System prompt như một hợp đồng: vai trò, phạm vi, ràng buộc, cách xử lý khi không chắc, định dạng đầu ra.", "tu_khoa": ["system prompt", "hợp đồng", "ràng buộc", "constraints", "vai trò", "phạm vi"], "kc": ["system_prompt_contract"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Kể 3 phần nên có trong một system prompt dạng 'hợp đồng'.", "dap_an": "Ví dụ: vai trò, phạm vi được / không được làm, cách xử lý khi không chắc, định dạng đầu ra."}, "da_kiem": false},
+    "D04-V3-2": {"tom_tat": "Lỗi hay gặp khi viết system prompt: nhồi quá nhiều quy tắc, quy tắc mâu thuẫn, quá tải.", "tu_khoa": ["lỗi system prompt", "quá tải", "mâu thuẫn", "anti-pattern"], "kc": ["system_prompt_antipatterns"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Vì sao nhồi rất nhiều quy tắc vào system prompt có thể làm model kém đi?", "dap_an": "Quá tải: quy tắc chồng chéo, mâu thuẫn, model khó theo hết; nên giữ quy tắc quan trọng, rõ ràng."}, "da_kiem": false},
+    "D04-V4-1": {"tom_tat": "Quản lý cửa sổ ngữ cảnh (thông tin ở giữa ngữ cảnh dài dễ bị bỏ sót) và đưa trí nhớ vào prompt có chọn lọc.", "tu_khoa": ["context window", "ngữ cảnh", "đoạn giữa", "lost in the middle", "memory", "trí nhớ"], "kc": ["context_window_management", "memory_injection"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Vì sao không nên nhét toàn bộ lịch sử trò chuyện vào prompt?", "dap_an": "Tốn token và thông tin quan trọng dễ bị chìm; nên chọn lọc phần liên quan."}, "da_kiem": false},
+    "D04-V4-2": {"tom_tat": "Chốt ý về ngữ cảnh và trí nhớ của video 4.", "tu_khoa": ["tóm tắt", "chốt"], "kc": [], "cot_loi": false, "da_kiem": false},
+    "D04-V5-1": {"tom_tat": "Prompt có cấu trúc (thẻ, khối dữ liệu tách khỏi chỉ dẫn) và kiểm thử prompt bằng bộ test, đánh số phiên bản prompt.", "tu_khoa": ["cấu trúc", "thẻ", "xml", "structured", "bộ test", "phiên bản", "versioning", "đánh giá prompt"], "kc": ["structured_prompting", "prompt_evaluation_versioning"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Sửa prompt xong, làm sao biết bản mới tốt hơn bản cũ?", "dap_an": "Chạy cùng một bộ test cho cả hai phiên bản rồi so kết quả."}, "da_kiem": false},
+    "D04-V5-2": {"tom_tat": "Chốt ý về cấu trúc và kiểm thử prompt của video 5.", "tu_khoa": ["tóm tắt", "chốt"], "kc": [], "cot_loi": false, "da_kiem": false},
+    "D04-V6-1": {"tom_tat": "Luồng tool calling: model chỉ đề xuất gọi công cụ kèm tham số, ứng dụng mới là bên chạy công cụ rồi trả kết quả lại cho model.", "tu_khoa": ["tool calling", "function calling", "gọi công cụ", "ai chạy tool", "luồng"], "kc": ["tool_calling_flow"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Trong tool calling, ai thật sự chạy công cụ: model hay ứng dụng?", "dap_an": "Ứng dụng; model chỉ trả về tên công cụ và tham số muốn gọi."}, "da_kiem": false},
+    "D04-V6-2": {"tom_tat": "Độ lớn của công cụ: công cụ quá nhỏ làm model phải gọi nhiều lần, quá lớn thì khó dùng đúng.", "tu_khoa": ["độ lớn công cụ", "tool quá nhỏ", "granularity", "thiết kế tool"], "kc": ["tool_granularity"], "cot_loi": true,
+                 "cau_tu_kiem": {"hoi": "Dấu hiệu nào cho thấy công cụ đang chia quá nhỏ?", "dap_an": "Một việc đơn giản cũng phải gọi nhiều công cụ nối nhau; nên gộp lại."}, "da_kiem": false}
+   }
+  }
+ }
+}

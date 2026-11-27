@@ -1,0 +1,239 @@
+{
+ "nguon": "data/preclass (BTC, ẩn danh) — dựng bằng scripts/build_data.py; chỉ số cấp lớp",
+ "doan": {
+  "D03-V1-1": {
+   "nguoi_xem_het": 44,
+   "cau_hoi_tro_giang": 20,
+   "tua_lai": 56,
+   "gap_cau_hoi_giua": 43
+  },
+  "D03-V1-2": {
+   "nguoi_xem_het": 41,
+   "cau_hoi_tro_giang": 17,
+   "tua_lai": 4
+  },
+  "D03-V2-1": {
+   "nguoi_xem_het": 37,
+   "cau_hoi_tro_giang": 5,
+   "tua_lai": 22,
+   "gap_cau_hoi_giua": 36
+  },
+  "D03-V2-2": {
+   "nguoi_xem_het": 34,
+   "cau_hoi_tro_giang": 11,
+   "tua_lai": 9
+  },
+  "D03-V3-1": {
+   "nguoi_xem_het": 31,
+   "cau_hoi_tro_giang": 5,
+   "tua_lai": 30,
+   "gap_cau_hoi_giua": 29
+  },
+  "D03-V3-2": {
+   "nguoi_xem_het": 29,
+   "cau_hoi_tro_giang": 17,
+   "tua_lai": 9
+  },
+  "D03-V4-1": {
+   "nguoi_xem_het": 28,
+   "cau_hoi_tro_giang": 3,
+   "tua_lai": 16,
+   "gap_cau_hoi_giua": 27
+  },
+  "D03-V4-2": {
+   "nguoi_xem_het": 27,
+   "cau_hoi_tro_giang": 19,
+   "tua_lai": 15
+  },
+  "D03-V5-1": {
+   "nguoi_xem_het": 24,
+   "cau_hoi_tro_giang": 9,
+   "tua_lai": 25,
+   "gap_cau_hoi_giua": 24
+  },
+  "D03-V5-2": {
+   "nguoi_xem_het": 25,
+   "cau_hoi_tro_giang": 8,
+   "tua_lai": 1
+  },
+  "D03-V6-1": {
+   "nguoi_xem_het": 29,
+   "cau_hoi_tro_giang": 4,
+   "tua_lai": 12,
+   "gap_cau_hoi_giua": 21
+  },
+  "D03-V6-2": {
+   "nguoi_xem_het": 30,
+   "cau_hoi_tro_giang": 8,
+   "tua_lai": 0
+  },
+  "D04-V1-1": {
+   "nguoi_xem_het": 56,
+   "cau_hoi_tro_giang": 10,
+   "tua_lai": 42,
+   "gap_cau_hoi_giua": 54
+  },
+  "D04-V1-2": {
+   "nguoi_xem_het": 52,
+   "cau_hoi_tro_giang": 21,
+   "tua_lai": 6
+  },
+  "D04-V2-1": {
+   "nguoi_xem_het": 48,
+   "cau_hoi_tro_giang": 4,
+   "tua_lai": 12,
+   "gap_cau_hoi_giua": 46
+  },
+  "D04-V2-2": {
+   "nguoi_xem_het": 43,
+   "cau_hoi_tro_giang": 29,
+   "tua_lai": 25
+  },
+  "D04-V3-1": {
+   "nguoi_xem_het": 41,
+   "cau_hoi_tro_giang": 9,
+   "tua_lai": 18,
+   "gap_cau_hoi_giua": 40
+  },
+  "D04-V3-2": {
+   "nguoi_xem_het": 40,
+   "cau_hoi_tro_giang": 17,
+   "tua_lai": 11
+  },
+  "D04-V4-1": {
+   "nguoi_xem_het": 38,
+   "cau_hoi_tro_giang": 6,
+   "tua_lai": 28,
+   "gap_cau_hoi_giua": 37
+  },
+  "D04-V4-2": {
+   "nguoi_xem_het": 38,
+   "cau_hoi_tro_giang": 6,
+   "tua_lai": 3
+  },
+  "D04-V5-1": {
+   "nguoi_xem_het": 37,
+   "cau_hoi_tro_giang": 3,
+   "tua_lai": 33,
+   "gap_cau_hoi_giua": 35
+  },
+  "D04-V5-2": {
+   "nguoi_xem_het": 36,
+   "cau_hoi_tro_giang": 5,
+   "tua_lai": 1
+  },
+  "D04-V6-1": {
+   "nguoi_xem_het": 34,
+   "cau_hoi_tro_giang": 3,
+   "tua_lai": 47,
+   "gap_cau_hoi_giua": 32
+  },
+  "D04-V6-2": {
+   "nguoi_xem_het": 34,
+   "cau_hoi_tro_giang": 9,
+   "tua_lai": 2
+  }
+ },
+ "on_tap_theo_kc": {
+  "03": {
+   "agent_architecture_components": {
+    "dung": 16,
+    "n": 20
+   },
+   "agent_boundary_condition": {
+    "dung": 21,
+    "n": 23
+   },
+   "agent_cost_accuracy_tradeoff": {
+    "dung": 15,
+    "n": 17
+   },
+   "agent_loop_guardrails": {
+    "dung": 13,
+    "n": 17
+   },
+   "agentic_fit_criteria": {
+    "dung": 17,
+    "n": 21
+   },
+   "agentic_fit_scoring_decision": {
+    "dung": 8,
+    "n": 20
+   },
+   "ai_system_spectrum_classification": {
+    "dung": 20,
+    "n": 24
+   },
+   "hybrid_chatbot_agent_routing": {
+    "dung": 15,
+    "n": 17
+   },
+   "react_reasoning_acting_pattern": {
+    "dung": 9,
+    "n": 18
+   },
+   "react_trace_interpretation": {
+    "dung": 18,
+    "n": 18
+   },
+   "trace_based_agent_evaluation": {
+    "dung": 11,
+    "n": 17
+   },
+   "well_defined_tool_specification": {
+    "dung": 15,
+    "n": 18
+   }
+  },
+  "04": {
+   "context_window_management": {
+    "dung": 26,
+    "n": 26
+   },
+   "cot_task_fit": {
+    "dung": 16,
+    "n": 27
+   },
+   "memory_injection": {
+    "dung": 23,
+    "n": 26
+   },
+   "prompt_evaluation_versioning": {
+    "dung": 22,
+    "n": 26
+   },
+   "prompt_quality_specificity": {
+    "dung": 26,
+    "n": 27
+   },
+   "prompt_scope_types": {
+    "dung": 22,
+    "n": 27
+   },
+   "structured_prompting": {
+    "dung": 24,
+    "n": 26
+   },
+   "system_prompt_antipatterns": {
+    "dung": 26,
+    "n": 26
+   },
+   "system_prompt_contract": {
+    "dung": 18,
+    "n": 27
+   },
+   "tool_calling_flow": {
+    "dung": 20,
+    "n": 26
+   },
+   "tool_granularity": {
+    "dung": 22,
+    "n": 25
+   },
+   "zero_one_few_shot_selection": {
+    "dung": 21,
+    "n": 27
+   }
+  }
+ }
+}

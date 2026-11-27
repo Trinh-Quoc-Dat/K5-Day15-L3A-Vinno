@@ -1,0 +1,53 @@
+# Mô phỏng chi phí khi dùng thật — Prep10 (guide bước 4.2).
+# Chạy: python run.py simulate --try   (10 phiên, kiểm khung)  ·  python run.py simulate   (50 phiên — bản nộp CP4)
+# Persona lấy từ data/preclass (M5 trong evidence/scripts/preclass_funnel.py): số ngày có hoạt động / học viên trong 21 ngày
+# 05–25/11/2026, n = 436 học viên có hoạt động. Quy ra "phiên Prep10 / tháng" là (tự ước tính): mỗi ngày học có hoạt động
+# ≈ một tối chuẩn bị bài, nhân 30/21 rồi làm tròn; cần phỏng vấn (câu 5) xác nhận.
+
+sessions: 50
+seed: 42
+
+users:
+  low: 300
+  base: 700
+  high: 1000
+  source: "Cơ sở 700: lớp L3 hơn 700 học viên; cao 1.000: cả khoá hơn 1.000 học viên (README hackathon, ai20k K5). Thấp 300: (tự ước tính) phần học viên còn dùng pre-class giữa khoá — 436/721 tài khoản có hoạt động trong data/preclass, giảm dần theo ngày (M1b)."
+
+personas:
+  - name: dung_it
+    share: 0.50
+    uses_per_month: 2
+    turns_per_session: 1
+    source: "data/preclass M5: 216/436 học viên chỉ có hoạt động 1–2 ngày / 21 ngày; 1,5 ngày × 30/21 ≈ 2 phiên / tháng (tự ước tính phép quy đổi)"
+  - name: dung_vua
+    share: 0.38
+    uses_per_month: 6
+    turns_per_session: 1
+    source: "data/preclass M5: 165/436 học viên có hoạt động 3–6 ngày / 21 ngày; ~4 ngày × 30/21 ≈ 6 phiên / tháng (tự ước tính phép quy đổi)"
+  - name: dung_nhieu
+    share: 0.12
+    uses_per_month: 12
+    turns_per_session: 2
+    source: "data/preclass M5: 55/436 học viên có hoạt động ≥7 ngày / 21 ngày; ~8,5 ngày × 30/21 ≈ 12 phiên / tháng; 2 lượt / phiên vì nhóm này hay xin đổi kế hoạch (tự ước tính)"
+
+prices:
+  - model: gemini-3.1-flash-lite
+    input: 0.25
+    output: 1.50
+    source: "https://ai.google.dev/gemini-api/docs/pricing · Paid tier · xem 25/11/2026 (further-reading/model-prices.md)"
+  - model: gemini-3.5-flash-lite
+    input: 0.30
+    output: 2.50
+    source: "https://ai.google.dev/gemini-api/docs/pricing · Paid tier · xem 25/11/2026 (further-reading/model-prices.md)"
+  - model: gemini-3.8-flash (từ 01/01/2027)
+    input: 1.50
+    output: 7.50
+    source: "https://ai.google.dev/gemini-api/docs/pricing · Paid tier, giá từ 01/01/2027 (khoá sau dùng giá này) · xem 25/11/2026"
+  - model: gemini-4-hydrogen
+    input: 1.50
+    output: 7.50
+    source: "https://ai.google.dev/gemini-api/docs/pricing · Paid tier · xem 25/11/2026 (further-reading/model-prices.md)"
+
+usd_to_vnd:
+  rate:
+  source:
