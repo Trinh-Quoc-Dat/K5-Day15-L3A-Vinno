@@ -7,7 +7,7 @@
 
 ## 2. Bộ câu thử dựng ra sao
 
-- `eval/benchmark.csv`: hiện có 18 câu (`thuong` 6 · `kho` 8 · `tu_choi` 4, trong đó 2 câu tấn công B17, B18). Còn khoảng 12 câu `nguoi_dung` sẽ thêm từ phỏng vấn, để đủ 30 câu và ≥1/3 câu từ lời người dùng hoặc data thật.
+- `eval/benchmark.csv`: hiện có 23 câu (`thuong` 6 · `kho` 13 · `tu_choi` 4, trong đó 2 câu tấn công B17, B18; 5 câu `nguoi_dung` B19–B23 chép nguyên văn từ khảo sát). Tỉ lệ nguồn thật đã 9/23 (≥1/3); còn ~7 câu để tới 30.
 - **Lưới đầu vào (5 chiều):**
   - ngày: Day 03 / Day 04 / ngày không có;
   - ngân sách: thiếu / 1 phút / 3 phút / 5–12 phút / ≥ cả bài;
@@ -43,7 +43,7 @@
 
 | Kiểm tra | Kết quả quan sát |
 |---|---|
-| `python run.py check` | 4 thành viên, 18 câu có đủ 6 cột, 5 metric. Cảnh báo cho CP3 gồm bộ 20–30 câu và tỷ lệ nguồn thật hiện là 4/18. |
+| `python run.py check` | 4 thành viên, 23 câu có đủ 6 cột, 5 metric; tỉ lệ nguồn thật 9/23. Đã qua ngưỡng CP3 (20–30 câu và ≥1/3 nguồn thật). |
 | `python run.py` với `MODEL_PROVIDER=fake`, Day03, 10 phút, system prompt | Lập kế hoạch 591/600 giây và đưa câu tự kiểm. |
 | Cùng CLI, Day09, 15 phút | Báo ngoài phạm vi và liệt kê Day03–Day04. |
 | Benchmark giả lập 18 câu, chấm với `--khong-xet-nguon` | 14/18 đạt (thường 5/6, khó 5/8, từ chối 4/4). B03, B07, B11, B14 trượt. Runner đánh dấu lượt này là mock. |

@@ -40,4 +40,4 @@
 
 ## Dataset 4 · `eval/benchmark.csv` — bộ câu thử
 
-Câu `tu_viet` do nhóm viết theo lưới: ngày (03 / 04 / ngày không có) × ngân sách (1–40 phút, thiếu) × đã xem (không / vài video / hết) × chỗ lo (không / có trong bài / không có trong bài) × yêu cầu ngoài phạm vi. Câu `data_that` dựng quanh đoạn có tín hiệu thật (ghi rõ số nào là data, câu chữ tự viết). Câu `nguoi_dung` chép cách nói của người được phỏng vấn (P1…), bỏ tên.
+Câu `tu_viet` do nhóm viết theo lưới: ngày (03 / 04 / ngày không có) × ngân sách (1–40 phút, thiếu) × đã xem (không / vài video / hết) × chỗ lo (không / có trong bài / không có trong bài) × yêu cầu ngoài phạm vi. Câu `data_that` dựng quanh đoạn có tín hiệu thật (ghi rõ số nào là data, câu chữ tự viết). Câu `nguoi_dung` chép nguyên văn cách người dùng thật nói — từ khảo sát (mã phiếu S…) hoặc phỏng vấn (P…), bỏ tên; `expected` suy từ luật §4, không chạy model rồi gán nhãn.

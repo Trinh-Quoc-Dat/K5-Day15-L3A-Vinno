@@ -12,17 +12,17 @@ Nguồn dữ liệu BTC là log pre-class đã ẩn danh. [Cách đếm](evidenc
 
 ## §1. Người dùng và bằng chứng
 
-Học viên L3 đi làm muốn chuẩn bị trước buổi khi thời gian buổi tối hạn chế. Trong khảo sát, 10/18 phiếu của người đi làm chọn thiếu thời gian là lý do chính khi chưa xem hết video, 3/18 chọn khó xác định phần ưu tiên. Prep10 hỏi ngày học và số phút. Chủ đề muốn ôn và phần đã xem là tùy chọn. [Phiếu, lời trích và số liệu đối chiếu](evidence/summary.md)
+Học viên L3 đi làm muốn chuẩn bị trước buổi khi thời gian buổi tối hạn chế. Khảo sát dùng 21 phiếu L3A nộp rải 17:29–18:10 (10 phiếu nộp cụm lúc 18:24 không tính — xem summary.md): 12/21 chọn thiếu thời gian là lý do chính khi chưa xem hết video, 2/21 chọn khó xác định phần ưu tiên; riêng 8 phiếu người đi làm có 5/8 chọn thiếu thời gian. Prep10 hỏi ngày học và số phút. Chủ đề muốn ôn và phần đã xem là tùy chọn. [Phiếu, lời trích và số liệu đối chiếu](evidence/summary.md)
 
 ## §2. Impact và quyết định chọn *(guide 1.3)*
 
 | Hướng | Bằng chứng và quy mô quan sát | Tác động cần đo | Quyết định |
 |---|---|---|---|
-| Prep10 · Chọn đoạn pre-class vừa quỹ thời gian | Trong 18 phiếu từ học viên đi làm, 10 chọn thiếu thời gian là lý do chính, 8 thường chỉ còn từ 5 đến dưới 15 phút và 3 chọn khó xác định phần ưu tiên. Các nhóm câu trả lời có thể chồng lấp. | Số phút giảm khi tìm tới đoạn phù hợp, đồng thời kiểm tra người học có trả lời được câu tự kiểm sau khi xem. | Chọn. Có thể thử ngay với Day03–Day04 và học viên cùng lớp. |
+| Prep10 · Chọn đoạn pre-class vừa quỹ thời gian | Trong 21 phiếu khảo sát L3A dùng được, 12 chọn thiếu thời gian là lý do chính, 7 thường chỉ còn từ 5 đến dưới 15 phút và 2 chọn khó xác định phần ưu tiên; riêng 8 phiếu người đi làm lần lượt là 5, 4 và 1. Các nhóm câu trả lời có thể chồng lấp. | Số phút giảm khi tìm tới đoạn phù hợp, đồng thời kiểm tra người học có trả lời được câu tự kiểm sau khi xem. | Chọn. Có thể thử ngay với Day03–Day04 và học viên cùng lớp. |
 | Trợ giảng hỏi đáp kèm mã đoạn | Log ghi 1.260 lượt hỏi AI. Đây là số lượt hỏi. | So sánh thời gian tìm được lời giải có căn cứ với trợ giảng sẵn có. | Để sau. Hướng này hỗ trợ lúc có câu hỏi, trong khi nhóm ưu tiên bước chọn đoạn trước khi xem. |
 | Báo cáo phần lớp hay vướng cho giảng viên | Data Card ghi 17–27 lượt làm câu ôn tập theo từng ý kiến thức. | Đo thời gian giảng viên giảm được khi tìm phần cần nhắc lại. | Để sau. Người dùng chính chuyển sang giảng viên và chưa có đo lường về công việc này. |
 
-**Impact ước tính trong một tháng thử nghiệm:** nếu có **10 học viên** tương tự nhóm báo thiếu thời gian, mỗi người có **2 lượt chuẩn bị** với Day03 và Day04, và Prep10 giúp tìm đúng đoạn nhanh hơn **5 phút mỗi lượt**, tổng thời gian tiết kiệm theo kịch bản là **10 × 2 × 5 = 100 phút**, tương đương **10 phút/người/tháng**. Mốc 10 dựa trên 10/18 phiếu khảo sát và được dùng làm quy mô giả định. Hai lượt là giả định mỗi học viên thử một lần mỗi Day trong tháng. Mức 5 phút là giả định cần đo bằng thử nghiệm so sánh với cách tự tìm trên pre-class trong cùng quỹ thời gian.
+**Impact ước tính trong một tháng thử nghiệm:** nếu có **10 học viên** tương tự nhóm báo thiếu thời gian, mỗi người có **2 lượt chuẩn bị** với Day03 và Day04, và Prep10 giúp tìm đúng đoạn nhanh hơn **5 phút mỗi lượt**, tổng thời gian tiết kiệm theo kịch bản là **10 × 2 × 5 = 100 phút**, tương đương **10 phút/người/tháng**. Mốc 10 là quy mô giả định, xấp xỉ 12 phiếu nêu thiếu thời gian trong 21 phiếu khảo sát dùng được. Hai lượt là giả định mỗi học viên thử một lần mỗi Day trong tháng. Mức 5 phút là giả định cần đo bằng thử nghiệm so sánh với cách tự tìm trên pre-class trong cùng quỹ thời gian.
 
 [Khảo sát](evidence/summary.md) · [Lượt hỏi từ log](evidence/data-mining.md) · [Data Card](data/DATA_CARD.md) · [Các hướng nhóm đã cân nhắc](docs/plan.md)
 
@@ -112,7 +112,8 @@ Hai lượt Gemini đã lưu là lượt chạy sớm. Kết quả đánh giá c
 
 | Thời điểm | Đổi gì | Vì sao (trỏ về câu thử / lỗi / bằng chứng nào) |
 |---|---|---|
-|  |  |  |
+| 27/11 ~19:20 | Sửa số khảo sát ở §1, §2 và summary.md: chỉ dùng 21/31 phiếu | 10 phiếu nộp thành cụm lúc 18:24 (10 phiếu/35 giây) không chắc điền độc lập — xác nhận của nhóm; chi tiết summary.md |
+| 27/11 ~19:20 | Thêm 5 câu `nguoi_dung` (B19–B23) từ khảo sát, đều hành vi {hoi_lai} | Khảo sát cho thấy người dùng gần như luôn mơ hồ về ngày; nâng nguồn thật lên 9/23 cho CP3. Chọn mọi câu Q7 hỏi kế hoạch nhưng thiếu ngày; giữ lại S10/S14/S19/S21 (xin tóm tắt/giảng) vì nhãn hành vi chưa chắc — chờ nhóm/Phát quyết |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 
