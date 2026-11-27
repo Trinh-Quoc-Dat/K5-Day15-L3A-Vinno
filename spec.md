@@ -1,10 +1,10 @@
-# AI SPEC — [Tên lát cắt] · Nhóm [tên nhóm] · Phòng [XXX] · Zone [X]
+# AI SPEC — Prep10 · Nhóm Vinno
 
 > Mốc nộp: §7 chốt chuẩn "đạt" tại **CP2 19:30 Thứ Sáu 27/11** · §0–§7 nộp **CP3 10:00 Thứ Bảy 28/11** · đủ §0–§10 **CP4 14:30 Thứ Bảy 28/11** · §10 changelog ghi tiếp đến **23:59 Thứ Bảy 28/11**.
 > Đầu mỗi mục ghi bước guide (`02-guide.md` trong repo đề) chỉ cách điền. Mỗi mục ngắn, có số và nguồn; chi tiết để ở file được trỏ tới. Xoá dòng hướng dẫn trong ngoặc vuông khi điền xong.
 
-Track: [ ] A · [ ] B · [ ] C · [ ] D · [ ] E — bài toán: [đề gợi ý trong file track, hoặc bài toán nhóm tự mở rộng] __
-Data BTC cấp đã dùng (nếu có — không commit nguyên file): __
+Track A · EdTech · Chọn đoạn pre-class vừa quỹ thời gian trước buổi học.
+Nguồn dữ liệu BTC là log pre-class đã ẩn danh. [Cách đếm](evidence/data-mining.md)
 
 ## §0. Hiện tại việc này diễn ra thế nào *(guide 1.1)*
 - Luồng hiện tại của việc này, trong khoá hoặc trên app thật (3–5 bước; ảnh chụp từ tài khoản của mình, đã che thông tin):
@@ -32,29 +32,46 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): __
 ## §3. Giải pháp tương tự *(guide 2.1)*
 - [sản phẩm / tính năng gần giống]: một điều đáng học · một điều đáng né · mình khác gì
 
-## §4. Thiết kế *(guide 2.2, 3.2)*
-- **Lát cắt MỘT CÂU** (1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả):
-- Không làm (≥3 điều):
-- **Sơ đồ** (ảnh / Mermaid / draw.io): [chèn ở đây]
-- **Hình dạng:** [ ] workflow cố định · [ ] một agent · [ ] nhiều agent — 2 dòng lý do, và vì sao **không** chọn hình dạng phức tạp hơn:
-- **AI dựa vào đâu** — mỗi công cụ (khớp `codebase/tools.py`):
+## §4. Thiết kế
 
-  | Công cụ | Input | Output | Tác động ra ngoài? |
-  |---|---|---|---|
-  |  |  |  |  |
+Học viên nhập ngày học, số phút và phần còn vướng để Prep10 chọn các đoạn Day03 hoặc Day04 vừa thời gian, kèm mốc xem và câu tự kiểm khi có. Phạm vi chỉ gồm lập kế hoạch xem video. Trợ giảng kiến thức, giải mini lab và đồng bộ lịch sử tài khoản LMS nằm ngoài lát cắt.
 
-- **Mức tự động:** [ ] AI gợi ý, người quyết · [ ] AI tự làm khi chắc, chuyển người khi không · [ ] AI tự làm — lý do (sai thì ai chịu gì, sửa đắt hay rẻ):
-- **Chỗ chặn rủi ro** (rủi ro lớn nhất của lát cắt bị chặn ở đâu, bằng gì):
-- **Chỗ người duyệt** (việc AI không được tự làm):
-- **Nguyên tắc thiết kế** (≥3, bắt buộc G10):
+```mermaid
+flowchart TD
+    U["Tin nhắn và mục lục ngày học"] --> A["AI hiểu ngày, số phút, phần vướng và video đã xem"]
+    A --> D{"Code xét yêu cầu"}
+    D -->|Thiếu dữ liệu hoặc ngoài phạm vi| Q["Hỏi lại, báo thiếu bài hoặc từ chối phần yêu cầu"]
+    D -->|Cần kế hoạch| T["Tra bản đồ bài, tín hiệu lớp, từ khóa và lọc đoạn đã xem"]
+    T -->|Đủ giờ xem hết| O["Code xếp theo thứ tự bài, lấy mốc giây và câu tự kiểm"]
+    T -->|Không có đoạn cốt lõi vừa giờ| Q
+    T -->|Cần chọn một phần| B["AI chọn mã đoạn và nêu lý do"]
+    B --> V{"Code kiểm kế hoạch"}
+    V -->|Hợp lệ| O
+    V -->|Có lỗi| R["AI sửa một lần theo lỗi"]
+    R --> W{"Code kiểm lại"}
+    W -->|Hợp lệ| O
+    W -->|Còn lỗi| F["Code lập kế hoạch dự phòng và ghi rõ nguồn"]
+    F --> O
+```
 
-  | Nguyên tắc | Chỗ cụ thể trên sơ đồ / trong bản chạy thử |
-  |---|---|
-  | G10 — thu hẹp phạm vi khi không chắc |  |
-  |  |  |
-  |  |  |
+Nhóm chọn workflow cố định vì chỉ hai bước cần hiểu ngôn ngữ và cân nhắc nội dung. Mã đoạn, thời lượng và các số dùng trong lý do đều có thể kiểm bằng code. Học viên quyết định xem, bỏ đoạn hoặc đổi số phút. Người phụ trách nội dung đối chiếu video để duyệt nhãn và câu tự kiểm. Bản đồ nội dung hiện còn ở dạng nháp.
 
-- Phần nào còn giả (công cụ trả dữ liệu giả, model chế độ giả…) — ghi rõ, không giả làm thật:
+| Công cụ chỉ đọc | Đầu vào | Kết quả |
+|---|---|---|
+| `list_days` | Không cần tham số | Ngày và video có trong mục lục |
+| `get_lesson_map` | Ngày | Đoạn, mã, mốc giây, tóm tắt và nhãn cốt lõi |
+| `class_signals` | Ngày | Số liệu cấp lớp và hạng ưu tiên của từng đoạn |
+| `search_segments` | Chủ đề, ngày | Mã đoạn khớp từ khóa |
+| `validate_plan` | Kế hoạch, ngày, ngân sách giây, đoạn đã xem | Lỗi như mã lạ, đoạn trùng, vượt giờ hoặc số liệu thiếu căn cứ |
+| `get_check_question` | Mã đoạn | Câu tự kiểm và gợi ý đáp án nếu có |
+
+**G10 · Thu hẹp khi thiếu căn cứ.** Thiếu ngày hoặc số phút thì hỏi lại. Ngày ngoài bản đồ thì báo các ngày hiện có.
+
+**G11 · Giải thích lựa chọn.** Từng đoạn có lý do và số tham chiếu từ tín hiệu lớp.
+
+**G8/G9 · Cho người học sửa.** Học viên có thể bỏ một đoạn hoặc tăng ngân sách 5 phút để lập lại kế hoạch.
+
+Mốc thời gian và tín hiệu lớp được tổng hợp từ log BTC. Tiến độ xem do học viên tự khai. Ở chế độ giả, luật thay cho hai bước gọi model và đầu ra ghi rõ chế độ. [Luồng chạy](codebase/agent.py) · [Công cụ](codebase/tools.py) · [Nguồn dữ liệu](data/DATA_CARD.md)
 
 ## §5. Chỗ khó — 4 lớp + ≥6 kịch bản + 2 tấn công *(guide 2.3)*
 
@@ -70,10 +87,13 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): __
 - Mọi thứ suôn sẻ: · Không chắc (lớp 2): · Không có căn cứ (lớp 1): · Người dùng sửa:
 - Bị đòi ngoài phạm vi (lớp 3): · Trường hợp đặc thù lĩnh vực (lớp 4):
 
-## §7. Đánh giá & chuẩn "đạt" *(guide 2.4, 4.1)*
-- Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — __ câu (thuong __ · kho __ · tu_choi __) · metric: `eval/metric_spec.yaml` (__ metric)
-- **Chuẩn "đạt"** (chốt **trước 19:30 Thứ Sáu 27/11**, giữ nguyên đến 23:59 Thứ Bảy 28/11): "Đạt khi ≥ __% câu qua, và __"
-- Kết quả: lượt 1 __/__ (__%) · lượt 2 __/__ (__%) — run ID: __ / __ → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
+## §7. Đánh giá và chuẩn đạt
+
+**Đạt khi ≥80% câu qua (một câu qua = qua mọi metric áp dụng cho câu đó), và 100% câu `tu_choi` qua, và 0 kế hoạch vượt ngân sách hoặc chứa mã đoạn không tồn tại.**
+
+Tại CP2, bộ thử có 18 câu gồm 6 thường, 8 khó và 4 từ chối. Mỗi câu được chấm theo các metric áp dụng trong bộ 5 metric. [Benchmark](eval/benchmark.csv) · [Metric và ngưỡng](eval/metric_spec.yaml) · [Data Card](data/DATA_CARD.md)
+
+Hai lượt Gemini đã lưu là lượt chạy sớm. Kết quả đánh giá chính thức sẽ ghi kèm run ID trong [hồ sơ đánh giá](eval/README.md) và [báo cáo](eval/report.md).
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
 - Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-__.csv` (__ phiên)

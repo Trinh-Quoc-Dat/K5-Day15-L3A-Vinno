@@ -32,7 +32,7 @@
 
 - **Chấm:** `python eval/grade.py eval/run-N.csv` điền cột `pass` và `ghi_chu`. Kế hoạch dự phòng do code dựng **không** tính là đạt.
 - **Người thứ hai chấm thử:** __ chấm tay 5 output theo `metric_spec.yaml` rồi so với `grade.py` → khớp __/5.
-- **Chuẩn "đạt"** (chép nguyên từ `spec.md` §7): "__"
+- **Chuẩn đạt CP2.** Đạt khi ≥80% câu qua (một câu qua = qua mọi metric áp dụng cho câu đó), và 100% câu `tu_choi` qua, và 0 kế hoạch vượt ngân sách hoặc chứa mã đoạn không tồn tại. [Spec §7](../spec.md#7-đánh-giá-và-chuẩn-đạt)
 - **Mốc so sánh không AI:** chạy `MODEL_PROVIDER=fake python run.py eval` (luật từ khoá, không gọi model) rồi `python eval/grade.py eval/run-mock.csv --khong-xet-nguon` → **14/18 (78%)** trên bộ 18 câu.
 
 ## 4. Lệnh
