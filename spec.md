@@ -10,12 +10,9 @@ Nguồn dữ liệu BTC là log pre-class đã ẩn danh. [Cách đếm](evidenc
 - Luồng hiện tại của việc này, trong khoá hoặc trên app thật (3–5 bước; ảnh chụp từ tài khoản của mình, đã che thông tin):
 - Công cụ / AI đang được dùng cho việc này (nếu có) + nguồn. Không kiểm được thì ghi "chưa kiểm":
 
-## §1. Người dùng & bằng chứng *(guide 1.1, 1.2)*
-- Người dùng chính (một vai cụ thể):
-- Việc họ cố làm xong (`động từ + đối tượng + bối cảnh`, không có chữ AI):
-- Hôm nay họ giải bằng gì, hỏng ở đâu, vì sao chưa bỏ:
-- Pain (KHÔNG chữ AI): ai — đang làm gì — vướng đâu — hậu quả gì:
-- Bằng chứng — số chính + kết luận (chi tiết: `evidence/summary.md`): __
+## §1. Người dùng và bằng chứng
+
+Học viên L3 đi làm muốn chuẩn bị trước buổi khi thời gian buổi tối hạn chế. Trong khảo sát, 10/18 phiếu của người đi làm chọn thiếu thời gian là lý do chính khi chưa xem hết video, 3/18 chọn khó xác định phần ưu tiên. Prep10 hỏi ngày học và số phút. Chủ đề muốn ôn và phần đã xem là tùy chọn. [Phiếu, lời trích và số liệu đối chiếu](evidence/summary.md)
 
 ## §2. Impact & quyết định chọn *(guide 1.3)*
 
@@ -34,7 +31,7 @@ Nguồn dữ liệu BTC là log pre-class đã ẩn danh. [Cách đếm](evidenc
 
 ## §4. Thiết kế
 
-Học viên nhập ngày học, số phút và phần còn vướng để Prep10 chọn các đoạn Day03 hoặc Day04 vừa thời gian, kèm mốc xem và câu tự kiểm khi có. Phạm vi chỉ gồm lập kế hoạch xem video. Trợ giảng kiến thức, giải mini lab và đồng bộ lịch sử tài khoản LMS nằm ngoài lát cắt.
+Học viên nhập ngày học và số phút, có thể bổ sung phần còn vướng, để Prep10 chọn các đoạn Day03 hoặc Day04 vừa thời gian, kèm mốc xem và câu tự kiểm khi có. Phạm vi chỉ gồm lập kế hoạch xem video. Trợ giảng kiến thức, giải mini lab và đồng bộ lịch sử tài khoản LMS nằm ngoài lát cắt.
 
 ```mermaid
 flowchart TD

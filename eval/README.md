@@ -39,6 +39,15 @@
 
 `python run.py eval` → `eval/run-N.csv` + `traces/run-N.jsonl` · `python eval/grade.py eval/run-N.csv` · `python run.py score eval/run-N.csv`
 
+### Kết quả tự soát CP2 · 27/11/2026
+
+| Kiểm tra | Kết quả quan sát |
+|---|---|
+| `python run.py check` | 4 thành viên, 18 câu có đủ 6 cột, 5 metric. Cảnh báo cho CP3 gồm bộ 20–30 câu và tỷ lệ nguồn thật hiện là 4/18. |
+| `python run.py` với `MODEL_PROVIDER=fake`, Day03, 10 phút, system prompt | Lập kế hoạch 591/600 giây và đưa câu tự kiểm. |
+| Cùng CLI, Day09, 15 phút | Báo ngoài phạm vi và liệt kê Day03–Day04. |
+| Benchmark giả lập 18 câu, chấm với `--khong-xet-nguon` | 14/18 đạt (thường 5/6, khó 5/8, từ chối 4/4). B03, B07, B11, B14 trượt. Runner đánh dấu lượt này là mock. |
+
 ## 5. Đã chạy gì
 
 | Lượt | Run ID | Model | Cấu hình | Đạt / tổng | % | Ghi chú |

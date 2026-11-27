@@ -1,48 +1,32 @@
-# Tổng hợp bằng chứng pain
+# Bằng chứng cho Prep10 · CP2
 
-> Điền ở guide bước 1.2, xong trước **CP3 10:00 Thứ Bảy 28/11**. Chấm ở rubric R1.
-> Ba nguồn ngang nhau — tối thiểu **≥1 nguồn đạt ngưỡng**. Mạnh nhất: đào data ra insight → hỏi người dùng để kiểm lại (hoặc ngược lại).
+## Ai gặp khó khăn và trong hoàn cảnh nào?
 
-## 1. Nguồn đã dùng
+Bản xuất khảo sát ngày 27/11/2026 có **31 phiếu** (26 L3A, 5 L3B). Có 18 phiếu của học viên đi làm (13 toàn thời gian, 5 bán thời gian) và 13 phiếu của học viên chỉ đi học. Mỗi dòng là một phiếu. Để tính lại nhóm đi làm, lọc hai lựa chọn đi làm ở câu 2 rồi đếm từng lựa chọn ở câu 5 và 6. [Phiếu ẩn danh, giữ thứ tự bản xuất](survey/responses.csv)
 
-| Nguồn | Đạt ngưỡng? | File |
-|---|---|---|
-| Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☐ | `evidence/data-mining.md` |
-| Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☐ | `evidence/interviews/P1.md`… |
-| Khảo sát (≥20 người ngoài nhóm, đúng người dùng) | ☐ | `evidence/survey/` |
+| Câu hỏi | Tất cả (31 phiếu) | Nhóm đi làm (18 phiếu) |
+|---|---:|---:|
+| Thiếu thời gian là lý do chính khi chưa xem hết bài gần nhất (câu 5) | 17 | 10 |
+| Video dài hoặc khó tập trung (câu 5) | 7 | 4 |
+| Không biết ưu tiên phần nào để xem (câu 5) | 4 | 3 |
+| Thường còn từ 5 đến dưới 15 phút trước buổi (câu 6) | 11 | 8 |
 
-## 2. Số chính
+Mẫu số câu 5 gồm cả các phiếu chọn lý do khác hoặc “Không áp dụng”. Các số trên chỉ dùng câu 2, 5 và 6. Một số câu trả lời về nơi xem chọn cả nền tảng và “Không xem” nên chưa dùng cột đó để ước lượng mức sử dụng LMS.
 
-- Đào data: __/__ (__%) …
-- Phỏng vấn: __/3 người gặp *(n nhỏ không ghi %)* · số lần / tháng: P1 __, P2 __, P3 __ · mỗi lần mất __–__ phút
-- Khảo sát: n = __ · __/__ (__%) …
+## Người trả lời mô tả khó khăn thế nào?
 
-Phỏng vấn nhiều vai thì đếm theo từng vai, không cộng chung.
+Trích nguyên văn câu hỏi mở về điều khó chịu nhất, theo mã phiếu:
 
-| | Vai | Gặp pain? | Số lần / 1 tháng qua | Lần gần nhất mất | Đang xoay xở bằng |
-|---|---|---|---|---|---|
-| P1 | | | | | |
-| P2 | | | | | |
-| P3 | | | | | |
+- S04 — “Không biết phải chuẩn bị gì trước”
+- S06 — “Khó tập trung”
+- S14 — “Khó hiểu bài giảng khi không có ứng dụng thực tế”
+- S18 — “Chưa học nên chưa biết cái gì là quan trọng nhất của bài”
+- S23 — “Các video trên pre-class và LMS chưa phân tách rõ đâu là kiến thức nền tảng bắt buộc, đâu là phần mở rộng/tham khảo, nên người bận như mình mất thời gian dò xem cái nào cần xem trước.”
 
-## 3. ≥5 trích dẫn hoặc ví dụ nguyên văn (có nguồn, bỏ tên)
+## Đối chiếu với log pre-class
 
-1. "…" — P_ / dòng data __ / phiếu khảo sát __
-2.
-3.
-4.
-5.
+Trong 727 lượt học viên–ngày xem ít nhất 30 giây, 228 lượt (31,4%) xem ≥80% video của ngày. Trung vị thời lượng xem là 7,5 phút. Log quan sát riêng trang pre-class. Khảo sát hỏi cả pre-class lẫn LMS. Hai nguồn có đơn vị quan sát khác nhau. [Nguồn, script và năm ví dụ từ log](data-mining.md)
 
-## 4. Các nguồn có khớp nhau không
+Kết quả ủng hộ việc cho học viên nhập ngày học và thời gian còn lại ngay khi mở Prep10. Khó chọn trọng tâm là lý do chính của 3/18 phiếu đi làm. Việc Prep10 giúp học viên chọn nhanh hơn và học được bao nhiêu còn cần đo bằng dùng thử.
 
-Data nói __; người dùng nói __. Khớp / lệch ở đâu, vì sao: __
-
-## 5. Kết luận
-
-Giả thuyết ở `evidence/hypothesis.md`: **đúng / sai / phải đổi** — vì __. Điều vẫn chưa biết: __
-
-## Lịch hẹn (dùng cho CP2 — chỉ ghi vai và giờ, không tên)
-
-| Vai | Giờ hẹn | Đã xong? |
-|---|---|---|
-| | | |
+**Giới hạn ở CP2.** Bản xuất có 31 phiếu nhưng chưa xác minh từng người ngoài đội hoặc số người duy nhất. Nhóm người dùng mục tiêu đi làm có 18 phiếu. Dùng khảo sát để kiểm lại nguồn log. Câu yêu cầu tưởng tượng còn 10 phút chỉ cung cấp ví dụ về cách diễn đạt. Chưa có ghi chép phỏng vấn cá nhân trong repo.

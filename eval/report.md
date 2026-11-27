@@ -4,14 +4,14 @@
 > Số lấy từ `python run.py score eval/run-1.csv` (và `run-2.csv`) sau khi điền cột `pass`. **Kết quả thấp ghi thật vẫn đủ điểm.**
 > Không được: sửa chuẩn "đạt", bỏ câu thử trượt, sửa `expected` cho khớp output, sửa kết quả lượt đã chạy.
 
-## 1. Kết quả
+## 1. Kết quả đã kiểm tại CP2
 
-| Lượt | Run ID | Đạt / tổng | % | thuong | kho | tu_choi | So với chuẩn "đạt" |
-|---|---|---|---|---|---|---|---|
-| 1 | | __/__ | | __/__ | __/__ | __/__ | đạt / chưa |
-| 2 | | __/__ | | __/__ | __/__ | __/__ | đạt / chưa |
+Chạy lại `python run.py score` trên từng CSV Gemini đã lưu. Hai lượt dùng cùng cấu hình và bộ 18 câu. Bảng dưới ghi kết quả chạy sớm. Lượt chính thức trước và sau cải tiến còn chờ bộ thử hoàn chỉnh.
 
-Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`. Trace: `traces/run-1.jsonl`, `traces/run-2.jsonl`.
+| Run ID | Đạt | Thường | Khó | Từ chối | Câu trượt |
+|---|---:|---:|---:|---:|---|
+| [run-1@20261127-134309](run-1.csv) | 17/18 (94%) | 6/6 | 7/8 | 4/4 | B14 |
+| [run-2@20261127-134436](run-2.csv) | 16/18 (89%) | 6/6 | 6/8 | 4/4 | B07, B14 |
 
 ## 2. Lỗi lượt 1 — gom thành nhóm có tên
 
