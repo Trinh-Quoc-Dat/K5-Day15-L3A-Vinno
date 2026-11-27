@@ -9,7 +9,8 @@
 | Dùng để làm gì | Nguồn cho công cụ `get_lesson_map` (mã đoạn, mốc giây, thời lượng); `validate_plan` và `eval/grade.py` tính lại tổng thời lượng từ đây |
 | Từ đâu | `data/preclass/events.csv` của repo đề (BTC cấp, nhật ký thật đã ẩn danh, 05/11 → 25/11/2026) |
 | Xử lý những bước gì | Chỉ dòng `actor = learner` · thời lượng video = max `duration` trong `video_ended` · câu hỏi giữa video: `quiz_item_opened.data.question_id` dạng `...:mMM:...` → video thứ MM, mốc = trung vị `at_video_seconds` · mỗi video tách 2 đoạn tại mốc câu hỏi. Script: `scripts/build_data.py` |
-| Số dòng / số đoạn | Day 03 + Day 04 · 12 video · 24 đoạn (40–189 giây / đoạn) · Day 03: 19,1 phút · Day 04: 18,9 phút |
+| Số dòng / số đoạn | Day 03 + Day 04 · 12 video · 24 đoạn (37–189 giây / đoạn) · Day 03: 18,9 phút · Day 04: 19,1 phút |
+| **Số ngày** | Theo **mục lục trang pre-class** (học viên thấy và gọi như vậy), KHÁC mã ngày trong data ở 2 ngày này: Day 03 "Prompt Engineering & Tool Calling" = data `program-day04` (video `d04-r3-*`); Day 04 "Từ chatbot đến agentic agent" = data `program-day03` (video `d03-r2-*`). Đối chiếu ngày 27/11/2026 bằng tên + thời lượng 6 bài giảng và tên 2 mini lab mỗi ngày trên mục lục (khớp mã lab trong data). Ánh xạ ở `COURSE_TO_DATA` trong `scripts/build_data.py` |
 | Phiên bản / ngày lấy | Bộ đề commit `6225f90` · dựng 27/11/2026 |
 | Nhãn | thật (tổng hợp) |
 | Giới hạn | Chỉ 2 ngày học. Ranh giới đoạn theo mốc câu hỏi giữa video, chưa theo ý nội dung |
@@ -30,7 +31,7 @@
 | | |
 |---|---|
 | Dùng để làm gì | Tiêu đề video, tóm tắt đoạn, từ khoá (cho `search_segments`), nhãn cốt lõi, KC gán cho đoạn, câu tự kiểm (`get_check_question`) |
-| Từ đâu | Nhóm tự viết. Bản nháp suy từ tên KC và thứ tự 12 câu ôn tập cuối ngày (câu ôn tập theo thứ tự bài, ~2 câu / video) |
+| Từ đâu | Nhóm tự viết. **Tên video lấy từ mục lục trang pre-class** (xem 27/11/2026). Tóm tắt đoạn và KC gán cho đoạn là bản nháp suy từ tên KC và thứ tự 12 câu ôn tập cuối ngày (~2 câu / video), khớp với tên video trên mục lục nhưng chưa đối chiếu nội dung từng đoạn |
 | Xử lý những bước gì | **Người xem video rồi sửa** từng đoạn, đổi `da_kiem` thành `true`. Không chép transcript, không chép câu ôn tập của khoá. AI không ghi vào file này |
 | Số dòng / số đoạn | 24 đoạn · 20 câu tự kiểm (đoạn cốt lõi) |
 | Người kiểm | __ (Day 03) · __ (Day 04) — số đoạn đã kiểm: __/24 |

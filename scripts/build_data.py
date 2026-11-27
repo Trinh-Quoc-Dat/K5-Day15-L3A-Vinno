@@ -32,7 +32,12 @@ except Exception:
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data-btc", "preclass")
-DAYS = ["03", "04"]
+# Số ngày THEO MỤC LỤC trang pre-class (học viên thấy và gọi như vậy) → mã ngày trong data (program-dayNN, video dNN-…).
+# Hai số này lệch nhau ở D03/D04: mục lục D03 "Prompt Engineering & Tool Calling" = data program-day04;
+# mục lục D04 "Từ chatbot đến agentic agent" = data program-day03 (đối chiếu tên + thời lượng 6 bài giảng
+# và tên mini lab trên mục lục, xem 27/11/2026). Mã đoạn dùng số ngày theo mục lục.
+COURSE_TO_DATA = {"03": "04", "04": "03"}
+DAYS = sorted(COURSE_TO_DATA)
 FULL = 0.8          # "xem hết đoạn" = phủ ≥80% đoạn
 SKIP_HEAD = 15      # bỏ lượt tua lùi đáp vào 15 giây đầu video
 
@@ -103,13 +108,14 @@ signals = {"nguon": "data/preclass (BTC, ẩn danh) — dựng bằng scripts/bu
            "doan": {}, "on_tap_theo_kc": {}}
 
 for day in DAYS:
-    vids = sorted(v for v in DUR.index if v.startswith("d%s-" % day))
-    lesson = L[L.vday == day].lesson_id.dropna().mode()
-    dstruct = {"lesson_id": lesson.iloc[0] if len(lesson) else "", "videos": []}
+    dday = COURSE_TO_DATA[day]          # day: số theo mục lục · dday: mã ngày trong data
+    vids = sorted(v for v in DUR.index if v.startswith("d%s-" % dday))
+    lesson = L[L.vday == dday].lesson_id.dropna().mode()
+    dstruct = {"lesson_id": lesson.iloc[0] if len(lesson) else "", "ma_ngay_data": dday, "videos": []}
     for vid in vids:
         n = int(vid.rsplit("-v", 1)[1])
         dur = float(DUR[vid])
-        q = qo[qo.q.str.match(r"day%s-.*:m%02d:" % (day, n))]
+        q = qo[qo.q.str.match(r"day%s-.*:m%02d:" % (dday, n))]
         quiz = None
         if len(q):
             qid = q.q.mode().iloc[0]
@@ -134,7 +140,7 @@ for day in DAYS:
                                   "nguoi_mo": int(L[(L.type == "video_opened") & (L.video == vid)].hv.nunique()),
                                   "doan": segs})
     structure["days"][day] = dstruct
-    pp = an[(an.nguon == "pre_post_post") & (an.lan_thu == 1) & an.lesson_id.fillna("").str.contains("day%s" % day)]
+    pp = an[(an.nguon == "pre_post_post") & (an.lan_thu == 1) & an.lesson_id.fillna("").str.contains("day%s" % dday)]
     signals["on_tap_theo_kc"][day] = {
         kc: {"dung": int((g.was_correct.astype(str) == "True").sum()), "n": int(len(g))}
         for kc, g in pp.groupby("kc_code")}
@@ -146,7 +152,7 @@ with open(os.path.join(ROOT, "data", "class_signals.json"), "w", encoding="utf-8
     json.dump(signals, f, ensure_ascii=False, indent=1)
 
 for day, d in structure["days"].items():
-    print("Day %s · %s · %d video · %.1f phút" % (day, d["lesson_id"], len(d["videos"]),
+    print("Day %s (mục lục) ← data %s · %s · %d video · %.1f phút" % (day, d["ma_ngay_data"], d["lesson_id"], len(d["videos"]),
                                                  sum(v["giay"] for v in d["videos"]) / 60))
     for v in d["videos"]:
         for s in v["doan"]:

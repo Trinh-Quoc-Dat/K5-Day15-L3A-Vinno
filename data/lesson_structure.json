@@ -2,168 +2,8 @@
  "nguon": "data/preclass (BTC, ẩn danh) — dựng bằng scripts/build_data.py",
  "days": {
   "03": {
-   "lesson_id": "program-day03:chatbot-to-agentic-agent",
-   "videos": [
-    {
-     "video": "d03-r2-v01",
-     "so": 1,
-     "giay": 229,
-     "cau_hoi_giua": {
-      "question_id": "day03-chatbot-to-agentic-agent:m01:s006",
-      "at": 189
-     },
-     "nguoi_mo": 137,
-     "doan": [
-      {
-       "code": "D03-V1-1",
-       "start": 0,
-       "end": 189,
-       "co_cau_hoi_giua": true,
-       "giay": 189
-      },
-      {
-       "code": "D03-V1-2",
-       "start": 189,
-       "end": 229,
-       "co_cau_hoi_giua": false,
-       "giay": 40
-      }
-     ]
-    },
-    {
-     "video": "d03-r2-v02",
-     "so": 2,
-     "giay": 182,
-     "cau_hoi_giua": {
-      "question_id": "day03-chatbot-to-agentic-agent:m02:s011",
-      "at": 81
-     },
-     "nguoi_mo": 59,
-     "doan": [
-      {
-       "code": "D03-V2-1",
-       "start": 0,
-       "end": 81,
-       "co_cau_hoi_giua": true,
-       "giay": 81
-      },
-      {
-       "code": "D03-V2-2",
-       "start": 81,
-       "end": 182,
-       "co_cau_hoi_giua": false,
-       "giay": 101
-      }
-     ]
-    },
-    {
-     "video": "d03-r2-v03",
-     "so": 3,
-     "giay": 159,
-     "cau_hoi_giua": {
-      "question_id": "day03-chatbot-to-agentic-agent:m03:s018",
-      "at": 90
-     },
-     "nguoi_mo": 50,
-     "doan": [
-      {
-       "code": "D03-V3-1",
-       "start": 0,
-       "end": 90,
-       "co_cau_hoi_giua": true,
-       "giay": 90
-      },
-      {
-       "code": "D03-V3-2",
-       "start": 90,
-       "end": 159,
-       "co_cau_hoi_giua": false,
-       "giay": 69
-      }
-     ]
-    },
-    {
-     "video": "d03-r2-v04",
-     "so": 4,
-     "giay": 188,
-     "cau_hoi_giua": {
-      "question_id": "day03-chatbot-to-agentic-agent:m04:s025",
-      "at": 120
-     },
-     "nguoi_mo": 46,
-     "doan": [
-      {
-       "code": "D03-V4-1",
-       "start": 0,
-       "end": 120,
-       "co_cau_hoi_giua": true,
-       "giay": 120
-      },
-      {
-       "code": "D03-V4-2",
-       "start": 120,
-       "end": 188,
-       "co_cau_hoi_giua": false,
-       "giay": 68
-      }
-     ]
-    },
-    {
-     "video": "d03-r2-v05",
-     "so": 5,
-     "giay": 198,
-     "cau_hoi_giua": {
-      "question_id": "day03-chatbot-to-agentic-agent:m05:s033",
-      "at": 156
-     },
-     "nguoi_mo": 41,
-     "doan": [
-      {
-       "code": "D03-V5-1",
-       "start": 0,
-       "end": 156,
-       "co_cau_hoi_giua": true,
-       "giay": 156
-      },
-      {
-       "code": "D03-V5-2",
-       "start": 156,
-       "end": 198,
-       "co_cau_hoi_giua": false,
-       "giay": 42
-      }
-     ]
-    },
-    {
-     "video": "d03-r2-v06",
-     "so": 6,
-     "giay": 191,
-     "cau_hoi_giua": {
-      "question_id": "day03-chatbot-to-agentic-agent:m06:s039",
-      "at": 116
-     },
-     "nguoi_mo": 54,
-     "doan": [
-      {
-       "code": "D03-V6-1",
-       "start": 0,
-       "end": 116,
-       "co_cau_hoi_giua": true,
-       "giay": 116
-      },
-      {
-       "code": "D03-V6-2",
-       "start": 116,
-       "end": 191,
-       "co_cau_hoi_giua": false,
-       "giay": 75
-      }
-     ]
-    }
-   ]
-  },
-  "04": {
    "lesson_id": "program-day04:prompt-engineering-tool-calling",
+   "ma_ngay_data": "04",
    "videos": [
     {
      "video": "d04-r3-v01",
@@ -176,14 +16,14 @@
      "nguoi_mo": 131,
      "doan": [
       {
-       "code": "D04-V1-1",
+       "code": "D03-V1-1",
        "start": 0,
        "end": 163,
        "co_cau_hoi_giua": true,
        "giay": 163
       },
       {
-       "code": "D04-V1-2",
+       "code": "D03-V1-2",
        "start": 163,
        "end": 233,
        "co_cau_hoi_giua": false,
@@ -202,14 +42,14 @@
      "nguoi_mo": 72,
      "doan": [
       {
-       "code": "D04-V2-1",
+       "code": "D03-V2-1",
        "start": 0,
        "end": 83,
        "co_cau_hoi_giua": true,
        "giay": 83
       },
       {
-       "code": "D04-V2-2",
+       "code": "D03-V2-2",
        "start": 83,
        "end": 188,
        "co_cau_hoi_giua": false,
@@ -228,14 +68,14 @@
      "nguoi_mo": 62,
      "doan": [
       {
-       "code": "D04-V3-1",
+       "code": "D03-V3-1",
        "start": 0,
        "end": 95,
        "co_cau_hoi_giua": true,
        "giay": 95
       },
       {
-       "code": "D04-V3-2",
+       "code": "D03-V3-2",
        "start": 95,
        "end": 163,
        "co_cau_hoi_giua": false,
@@ -254,14 +94,14 @@
      "nguoi_mo": 54,
      "doan": [
       {
-       "code": "D04-V4-1",
+       "code": "D03-V4-1",
        "start": 0,
        "end": 113,
        "co_cau_hoi_giua": true,
        "giay": 113
       },
       {
-       "code": "D04-V4-2",
+       "code": "D03-V4-2",
        "start": 113,
        "end": 150,
        "co_cau_hoi_giua": false,
@@ -280,14 +120,14 @@
      "nguoi_mo": 58,
      "doan": [
       {
-       "code": "D04-V5-1",
+       "code": "D03-V5-1",
        "start": 0,
        "end": 120,
        "co_cau_hoi_giua": true,
        "giay": 120
       },
       {
-       "code": "D04-V5-2",
+       "code": "D03-V5-2",
        "start": 120,
        "end": 167,
        "co_cau_hoi_giua": false,
@@ -306,18 +146,180 @@
      "nguoi_mo": 57,
      "doan": [
       {
-       "code": "D04-V6-1",
+       "code": "D03-V6-1",
        "start": 0,
        "end": 158,
        "co_cau_hoi_giua": true,
        "giay": 158
       },
       {
-       "code": "D04-V6-2",
+       "code": "D03-V6-2",
        "start": 158,
        "end": 232,
        "co_cau_hoi_giua": false,
        "giay": 74
+      }
+     ]
+    }
+   ]
+  },
+  "04": {
+   "lesson_id": "program-day03:chatbot-to-agentic-agent",
+   "ma_ngay_data": "03",
+   "videos": [
+    {
+     "video": "d03-r2-v01",
+     "so": 1,
+     "giay": 229,
+     "cau_hoi_giua": {
+      "question_id": "day03-chatbot-to-agentic-agent:m01:s006",
+      "at": 189
+     },
+     "nguoi_mo": 137,
+     "doan": [
+      {
+       "code": "D04-V1-1",
+       "start": 0,
+       "end": 189,
+       "co_cau_hoi_giua": true,
+       "giay": 189
+      },
+      {
+       "code": "D04-V1-2",
+       "start": 189,
+       "end": 229,
+       "co_cau_hoi_giua": false,
+       "giay": 40
+      }
+     ]
+    },
+    {
+     "video": "d03-r2-v02",
+     "so": 2,
+     "giay": 182,
+     "cau_hoi_giua": {
+      "question_id": "day03-chatbot-to-agentic-agent:m02:s011",
+      "at": 81
+     },
+     "nguoi_mo": 59,
+     "doan": [
+      {
+       "code": "D04-V2-1",
+       "start": 0,
+       "end": 81,
+       "co_cau_hoi_giua": true,
+       "giay": 81
+      },
+      {
+       "code": "D04-V2-2",
+       "start": 81,
+       "end": 182,
+       "co_cau_hoi_giua": false,
+       "giay": 101
+      }
+     ]
+    },
+    {
+     "video": "d03-r2-v03",
+     "so": 3,
+     "giay": 159,
+     "cau_hoi_giua": {
+      "question_id": "day03-chatbot-to-agentic-agent:m03:s018",
+      "at": 90
+     },
+     "nguoi_mo": 50,
+     "doan": [
+      {
+       "code": "D04-V3-1",
+       "start": 0,
+       "end": 90,
+       "co_cau_hoi_giua": true,
+       "giay": 90
+      },
+      {
+       "code": "D04-V3-2",
+       "start": 90,
+       "end": 159,
+       "co_cau_hoi_giua": false,
+       "giay": 69
+      }
+     ]
+    },
+    {
+     "video": "d03-r2-v04",
+     "so": 4,
+     "giay": 188,
+     "cau_hoi_giua": {
+      "question_id": "day03-chatbot-to-agentic-agent:m04:s025",
+      "at": 120
+     },
+     "nguoi_mo": 46,
+     "doan": [
+      {
+       "code": "D04-V4-1",
+       "start": 0,
+       "end": 120,
+       "co_cau_hoi_giua": true,
+       "giay": 120
+      },
+      {
+       "code": "D04-V4-2",
+       "start": 120,
+       "end": 188,
+       "co_cau_hoi_giua": false,
+       "giay": 68
+      }
+     ]
+    },
+    {
+     "video": "d03-r2-v05",
+     "so": 5,
+     "giay": 198,
+     "cau_hoi_giua": {
+      "question_id": "day03-chatbot-to-agentic-agent:m05:s033",
+      "at": 156
+     },
+     "nguoi_mo": 41,
+     "doan": [
+      {
+       "code": "D04-V5-1",
+       "start": 0,
+       "end": 156,
+       "co_cau_hoi_giua": true,
+       "giay": 156
+      },
+      {
+       "code": "D04-V5-2",
+       "start": 156,
+       "end": 198,
+       "co_cau_hoi_giua": false,
+       "giay": 42
+      }
+     ]
+    },
+    {
+     "video": "d03-r2-v06",
+     "so": 6,
+     "giay": 191,
+     "cau_hoi_giua": {
+      "question_id": "day03-chatbot-to-agentic-agent:m06:s039",
+      "at": 116
+     },
+     "nguoi_mo": 54,
+     "doan": [
+      {
+       "code": "D04-V6-1",
+       "start": 0,
+       "end": 116,
+       "co_cau_hoi_giua": true,
+       "giay": 116
+      },
+      {
+       "code": "D04-V6-2",
+       "start": 116,
+       "end": 191,
+       "co_cau_hoi_giua": false,
+       "giay": 75
       }
      ]
     }

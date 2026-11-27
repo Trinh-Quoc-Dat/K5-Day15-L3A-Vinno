@@ -4,6 +4,8 @@
 > `python team-plan/scripts/preclass_funnel.py data/preclass` (cách đếm ghi ở đầu script).
 > Đây là bản nháp của PM để cả nhóm đọc trong 15 phút rồi chốt. Phần **[ĐIỀN]** là chỗ nhóm phải trả lời.
 
+> **Cập nhật 27/11 14:30:** Prep10 đánh số ngày theo **mục lục trang pre-class**: Day 3 = Prompt Engineering & Tool Calling, Day 4 = Từ chatbot đến agentic agent (ngược với mã ngày trong data). Các ví dụ "Day 4 … system prompt" bên dưới viết trước khi đổi, nay tương ứng Day 3. Trạng thái thật của bộ câu thử, các lượt chạy: `eval/README.md`.
+
 ---
 
 ## 0. Quyết định trên một trang

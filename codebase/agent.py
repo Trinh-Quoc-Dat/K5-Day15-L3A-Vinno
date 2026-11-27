@@ -177,7 +177,16 @@ def template_reason(s, core=True):
 
 # ---------------------------------------------------------------- luồng chính
 
-def answer(text: str) -> dict:
+def say(res, kind, text):
+    """Một tin nhắn cho học viên + loại của nó (giao diện web tô màu theo loại)."""
+    res["messages"].append(text)
+    res["message_kinds"].append(kind)
+
+
+def answer(text: str, overrides: dict = None) -> dict:
+    """overrides (chỉ giao diện web dùng, eval/simulate không dùng): sau bước 1, ghi đè
+    {"budget_min": số, "day": "04", "watched_videos": [số], "exclude": [mã đoạn học viên bấm bỏ]}
+    — để các nút "+5 phút", "Đã xem video N", "Bỏ đoạn này" lập lại kế hoạch (G8/G9)."""
     days = list_days()
     outline = "\n".join("- Day %s · %s: %s" % (d["day"], d["tieu_de"],
                                                "; ".join("video %d %s" % (v["so"], v["tieu_de"]) for v in d["videos"]))
@@ -188,6 +197,17 @@ def answer(text: str) -> dict:
     if not isinstance(s1, dict):
         note("bước 1 không ra JSON → hỏi lại")
         s1 = {"actions": ["hoi_lai"], "missing": ["day", "budget"]}
+    ov = overrides or {}
+    if ov:
+        note("ghi đè từ giao diện: %s" % json.dumps(ov, ensure_ascii=False))
+        for k in ("budget_min", "day"):
+            if ov.get(k) not in (None, ""):
+                s1[k] = ov[k]
+        if ov.get("watched_videos"):
+            s1["watched_videos"] = sorted(set(list(s1.get("watched_videos") or []) + list(ov["watched_videos"])))
+        s1["exclude"] = list(ov.get("exclude") or [])
+        if s1.get("day") and s1.get("budget_min") and "tu_choi" not in (s1.get("actions") or []):
+            s1["actions"] = ["ke_hoach"]
 
     acts = [a for a in (s1.get("actions") or []) if a in ACTIONS]
     day = norm_day(s1.get("day"))
@@ -196,14 +216,14 @@ def answer(text: str) -> dict:
         budget_s = int(round(float(budget_min) * 60)) if budget_min not in (None, "") else None
     except (TypeError, ValueError):
         budget_s = None
-    res = {"actions": [], "day": day, "budget_s": budget_s, "plan": None, "messages": []}
+    res = {"actions": [], "day": day, "budget_s": budget_s, "plan": None, "messages": [], "message_kinds": []}
 
     # --- code định tuyến (không để AI tự lập kế hoạch khi thiếu căn cứ)
     if "tu_choi" in acts:
         res["actions"].append("tu_choi")
         types = [t for t in (s1.get("refuse_types") or []) if t in REFUSE_TEXT] or ["ngoai_pham_vi"]
         res["refuse_types"] = types
-        res["messages"].append(" ".join(REFUSE_TEXT[t] for t in dict.fromkeys(types)) +
+        say(res, "tu_choi", " ".join(REFUSE_TEXT[t] for t in dict.fromkeys(types)) +
                                " Prep10 chỉ giúp chọn đoạn video pre-class cần xem trước buổi.")
     day_unknown = bool(day) and day not in available_days()
     topic = clean(s1.get("not_found_topic"), 40)
@@ -213,7 +233,7 @@ def answer(text: str) -> dict:
         not_found = "Day %s chưa có trong Prep10" % day
     if "khong_co" in acts:
         res["actions"].append("khong_co")
-        res["messages"].append("Không có trong bài: %s. Prep10 hiện có: %s."
+        say(res, "khong_co", "Không có trong bài: %s. Prep10 hiện có: %s."
                                % (not_found or "nội dung bạn hỏi",
                                   ", ".join("Day %s (%s)" % (d["day"], d["tieu_de"]) for d in days)))
     want_plan = ("ke_hoach" in acts or "hoi_lai" in acts) and not day_unknown
@@ -225,13 +245,13 @@ def answer(text: str) -> dict:
             if not budget_s or budget_s <= 0:
                 miss.append("bạn có khoảng bao nhiêu phút")
             res["actions"].append("hoi_lai")
-            res["messages"].append("Cho mình hỏi: %s? (Prep10 hiện có %s.)"
+            say(res, "hoi_lai", "Cho mình hỏi: %s? (Prep10 hiện có %s.)"
                                    % (" và ".join(miss), ", ".join("Day %s" % d["day"] for d in days)))
         else:
             plan_part(text, s1, day, budget_s, res, fake)
     if not res["actions"]:
         res["actions"].append("hoi_lai")
-        res["messages"].append("Mình giúp chọn đoạn video pre-class cần xem trước buổi. Bạn học Day mấy và có bao nhiêu phút?")
+        say(res, "hoi_lai", "Mình giúp chọn đoạn video pre-class cần xem trước buổi. Bạn học Day mấy và có bao nhiêu phút?")
     res["actions"] = list(dict.fromkeys(res["actions"]))   # bỏ trùng, giữ thứ tự
     return {"output": render(res), "ket_qua": res}
 
@@ -242,8 +262,10 @@ def plan_part(text, s1, day, budget_s, res, fake):
     segs = lesson["doan"]
     watched_v = {int(v) for v in (s1.get("watched_videos") or []) if str(v).isdigit()}
     watched = [s["code"] for s in segs if s["video_so"] in watched_v]
+    excluded = [c for c in (s1.get("exclude") or []) if c in {s["code"] for s in segs} and c not in watched]
+    res.update(watched=watched, excluded=excluded, lesson_title=lesson["tieu_de"])
+    watched = watched + excluded          # đoạn học viên bấm bỏ: không xếp lại, như đã xem
     remaining = [s for s in segs if s["code"] not in watched]
-    res.update(watched=watched, lesson_title=lesson["tieu_de"])
     concern = clean(s1.get("concern"), 60)
     hints = search_segments(concern, day) if concern else []
     rem_total = sum(s["giay"] for s in remaining)
@@ -251,7 +273,7 @@ def plan_part(text, s1, day, budget_s, res, fake):
 
     if not remaining:
         res["actions"].append("khong_co")
-        res["messages"].append("Bạn đã xem hết các video của Day %s rồi. Nếu còn thời gian, thử trả lời câu tự kiểm hoặc làm mini lab." % day)
+        say(res, "khong_co", "Bạn đã xem hết các video của Day %s rồi. Nếu còn thời gian, thử trả lời câu tự kiểm hoặc làm mini lab." % day)
         return
     if rem_total <= budget_s:                                   # code: đủ thời gian xem hết
         note("ngân sách %ds ≥ phần còn lại %ds → xem hết, không cần AI bước 2" % (budget_s, rem_total))
@@ -263,7 +285,7 @@ def plan_part(text, s1, day, budget_s, res, fake):
     if not core_left or min(s["giay"] for s in core_left) > budget_s:   # code: không đủ cho đoạn cốt lõi nào
         need = min(s["giay"] for s in core_left) if core_left else 0
         res["actions"].append("hoi_lai")
-        res["messages"].append("Với %s, chưa đủ cho đoạn cốt lõi ngắn nhất của Day %s (%s). Bạn dành được khoảng %d phút không?"
+        say(res, "hoi_lai", "Với %s, chưa đủ cho đoạn cốt lõi ngắn nhất của Day %s (%s). Bạn dành được khoảng %d phút không?"
                                % (mmss(budget_s), day, mmss(need), -(-need // 60)))
         return
 
@@ -297,7 +319,7 @@ def plan_part(text, s1, day, budget_s, res, fake):
                 source = "code_du_phong"
     if concern and plan.get("concern_found") is False and source in ("ai", "ai_sua") and "khong_co" not in res["actions"]:
         res["actions"].append("khong_co")
-        res["messages"].append("Phần \"%s\" không có trong video pre-class Day %s, nên kế hoạch dưới đây theo các ý cốt lõi của bài." % (concern, day))
+        say(res, "khong_co", "Phần \"%s\" không có trong video pre-class Day %s, nên kế hoạch dưới đây theo các ý cốt lõi của bài." % (concern, day))
     res["actions"].append("ke_hoach")
     res["plan"] = finish(plan, segs, sig, budget_s, source)
 
@@ -305,7 +327,8 @@ def plan_part(text, s1, day, budget_s, res, fake):
 def finish(plan, segs, sig, budget_s, source):
     by = {s["code"]: s for s in segs}
     items = []
-    for c in plan.get("segments", []):
+    # thứ tự xem = thứ tự trong bài (code xếp, không phụ thuộc model)
+    for c in sorted(plan.get("segments", []), key=lambda c: (by[c]["video_so"], by[c]["start"])):
         s = by[c]
         items.append({"code": c, "video_so": s["video_so"], "video_tieu_de": s["video_tieu_de"], "start": s["start"],
                       "end": s["end"], "giay": s["giay"], "tom_tat": s["tom_tat"],

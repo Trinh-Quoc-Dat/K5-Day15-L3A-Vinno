@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prep10 · 10 phút trước buổi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" type="button" aria-label="Menu" title="Menu (bản thử)"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div><span class="brand"><b>Prep</b>10<span class="brand-dot"></span></span> <span class="brand-sub">· tính năng thử cho Preclass Online</span></div>
+  <div class="spacer"></div>
+  <span class="pill" id="model">Model: …</span>
+  <button class="icon-btn" type="button" id="theme" aria-label="Đổi giao diện sáng / tối"><svg class="icon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+
+<section class="banner">
+  <div class="badge-ic"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div>
+  <div class="grow">
+    <div class="label">Prep10 · bản thử</div>
+    <div class="title">10 phút trước buổi — chọn đúng đoạn bài giảng vừa thời gian bạn có</div>
+  </div>
+  <span class="pill"><span class="dot"></span>Chạy riêng · chưa kết nối trang pre-class</span>
+  <span class="pill">Tín hiệu lớp: data pre-class 05–25/11/2026</span>
+</section>
+
+<main class="layout">
+  <section class="stage" id="stage" aria-live="polite"></section>
+
+  <aside class="panel">
+    <div class="panel-head">
+      <div><h2>Trợ lý Prep10</h2><p>Nói ngày học, số phút bạn có, và phần đang lo.</p></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="chat"><svg class="icon" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Trao đổi</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="trace"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/></svg>Cách quyết định <span class="n" id="stepcount"></span></button>
+    </div>
+    <div class="feed" id="feed"></div>
+    <div class="trace" id="trace" hidden><p class="sum">Gửi một yêu cầu để xem Prep10 quyết định thế nào: AI hiểu yêu cầu → công cụ tra dữ liệu → AI chọn đoạn → code kiểm.</p></div>
+    <div class="quick" id="quick"></div>
+    <form class="composer" id="form">
+      <textarea id="text" rows="1" placeholder="Vd: Day 3, có 10 phút, phần system prompt hơi lú" aria-label="Tin nhắn cho Prep10"></textarea>
+      <button class="send" id="send" type="submit" aria-label="Gửi"><svg class="icon" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+    </form>
+    <div class="foot"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Mã đoạn, tổng thời gian và mọi con số trong lý do đều được code đối chiếu với dữ liệu lớp.</div>
+  </aside>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

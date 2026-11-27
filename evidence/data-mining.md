@@ -45,4 +45,5 @@ Ví dụ cấp đoạn (`data/class_signals.json`): đoạn D04-V2-2 (chain-of-t
 - Ngày học muộn có ít thời gian tích luỹ hơn trong cửa sổ dữ liệu, nên chỉ so tới Day09.
 - Data không có lịch lớp thật, nên **không** kết luận "xem trước hay sau buổi".
 - **Đã bỏ:** "sai câu ôn tập mà không làm lại" (trang gần như không cho làm lại: 2/1.970 câu có `lan_thu` = 2) và tốc độ xem (`last_rate` luôn bằng 1).
+- "DayNN" trong file này là **mã ngày trong data** (`program-dayNN`, video `dNN-`). Mã này có thể khác số thứ tự trên mục lục trang pre-class: data day03/day04 là mục lục D04/D03. Phễu so theo mã data; Day01 trùng nhau.
 - Data cho biết học viên **làm gì**. Còn **vì sao** thì phải hỏi người dùng (`evidence/interviews/`).

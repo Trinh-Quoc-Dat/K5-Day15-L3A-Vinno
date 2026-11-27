@@ -19,7 +19,10 @@ python run.py eval            # chạy cả bộ → eval/run-N.csv + traces/run
 python eval/grade.py eval/run-1.csv   # chấm tự động bằng code theo eval/metric_spec.yaml → điền cột pass
 python run.py score eval/run-1.csv    # % đạt
 python run.py simulate        # mô phỏng chi phí 50 phiên → cost/simulate-N.csv
+python codebase/web.py        # giao diện web → mở http://127.0.0.1:8010 (cùng luồng answer() với eval)
 ```
+
+API của giao diện web (`codebase/web.py`): `GET /api/days` · `GET /api/health` · `POST /api/plan {"text", "overrides"}`. `overrides` dùng cho các nút "+5 phút", "Đã xem video N", "Bỏ đoạn này". Kết quả trả về gồm kế hoạch có cấu trúc, tín hiệu lớp của từng đoạn, và trace các bước AI / công cụ / code kiểm.
 
 Chưa có key thì `python run.py` chạy **chế độ giả**: kế hoạch dựng bằng luật đơn giản, không gọi AI, output ghi rõ `[CHẾ ĐỘ GIẢ]`. Chế độ này cũng là **mốc so sánh "không có AI"**.
 

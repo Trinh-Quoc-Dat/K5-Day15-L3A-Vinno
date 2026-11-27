@@ -78,9 +78,10 @@ def list_days() -> list:
         segs = _segments(d)
         vids = {}
         for s in segs:
-            vids[s["video_so"]] = s["video_tieu_de"]
+            t, g = vids.get(s["video_so"], (s["video_tieu_de"], 0))
+            vids[s["video_so"]] = (t, g + s["giay"])
         out.append({"day": d, "tieu_de": CONTENT[d]["tieu_de"], "phut": round(sum(s["giay"] for s in segs) / 60, 1),
-                    "videos": [{"so": k, "tieu_de": t} for k, t in sorted(vids.items())]})
+                    "videos": [{"so": k, "tieu_de": t, "giay": g} for k, (t, g) in sorted(vids.items())]})
     return out
 
 
