@@ -160,6 +160,45 @@ details.rest ul { margin: 8px 0 0; padding-left: 18px; color: var(--mute); font-
 .step .d { color: var(--mute); word-break: break-word; }
 .err { color: var(--red-700); }
 
+/* ---------------------------------------------------------------- màn hình chào mừng */
+.brand-link { text-decoration: none; display: flex; align-items: baseline; gap: 6px; }
+.theme-float { position: fixed; top: 16px; right: 16px; z-index: 10; background: #ffffff22; border-color: #ffffff40; color: #fff; }
+:root[data-theme="light"] .welcome .theme-float { background: #ffffff22; border-color: #ffffff55; color: #fff; }
+.welcome { height: 100%; }
+.welcome-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; min-height: 100vh; }
+.hero { position: relative; color: #fff; padding: 40px 56px; display: flex; flex-direction: column;
+  background: radial-gradient(1200px 500px at 15% -10%, #177fa5 0%, transparent 60%),
+              linear-gradient(150deg, var(--blue-900) 0%, var(--blue-800) 42%, var(--blue-700) 100%); overflow: hidden; }
+.hero::after { content: ""; position: absolute; right: -120px; bottom: -140px; width: 460px; height: 460px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #43d39c33, transparent 62%); pointer-events: none; }
+.hero-brand .brand.on-dark { color: #fff; font-size: 20px; } .hero-brand .brand.on-dark b { color: #fff; }
+.hero-body { margin-top: auto; margin-bottom: auto; max-width: 440px; position: relative; z-index: 1; }
+.hero-body h1 { font: 800 46px/1.08 var(--f-brand); letter-spacing: -.5px; margin: 0 0 18px; }
+.hero-body p { font-size: 16px; line-height: 1.6; color: #d3e3eb; margin: 0 0 22px; }
+.hero-body blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--red-700); color: #a9d7e8; font-size: 15px; font-style: italic; }
+.hero-foot { position: relative; z-index: 1; font: 600 12px var(--f-brand); letter-spacing: .4px; color: #86c1d7; }
+
+.gate { display: grid; place-items: center; padding: 40px 24px; background: var(--bg); }
+.gate-card { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 18px 50px #00425e14; padding: 34px 32px; }
+.gate-logo { margin-bottom: 18px; } .gate-logo .brand { font-size: 20px; }
+.tag-demo { display: inline-block; font: 700 10.5px var(--f-brand); letter-spacing: .7px; color: var(--red-700);
+  background: var(--red-50); border-radius: 999px; padding: 4px 10px; }
+.gate h2 { font: 800 24px var(--f-brand); color: var(--ink-strong); margin: 14px 0 6px; }
+.gate-sub { color: var(--mute); font-size: 14px; margin: 0 0 20px; }
+.gate-quick { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.gate-btn { display: block; text-decoration: none; border: 1px solid var(--line-2); border-radius: var(--r-md);
+  padding: 13px 14px; font: 600 14px var(--f-brand); color: var(--title); background: var(--card); transition: border-color .15s, background .15s; }
+.gate-btn:hover { border-color: var(--blue-500); background: var(--blue-50); }
+.gate-go { width: 100%; justify-content: center; text-decoration: none; padding: 13px; font-size: 15px; }
+.gate-note { font-size: 12px; color: var(--faint); margin: 16px 0 0; line-height: 1.5; }
+
+@media (max-width: 860px) {
+  .welcome-grid { grid-template-columns: 1fr; }
+  .hero { padding: 28px 22px 34px; min-height: 300px; }
+  .hero-body h1 { font-size: 34px; } .hero-foot { margin-top: 20px; }
+}
+
 @media (max-width: 960px) {
   .layout { grid-template-columns: 1fr; height: auto; }
   .stage { padding: 16px; }

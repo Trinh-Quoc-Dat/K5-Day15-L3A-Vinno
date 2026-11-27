@@ -3,52 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prep10 · 10 phút trước buổi</title>
+<title>Prep10 · Chào mừng</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-<header class="topbar">
-  <button class="icon-btn" type="button" aria-label="Menu" title="Menu (bản thử)"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <div><span class="brand"><b>Prep</b>10<span class="brand-dot"></span></span> <span class="brand-sub">· tính năng thử cho Preclass Online</span></div>
-  <div class="spacer"></div>
-  <span class="pill" id="model">Model: …</span>
-  <button class="icon-btn" type="button" id="theme" aria-label="Đổi giao diện sáng / tối"><svg class="icon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-</header>
-
-<section class="banner">
-  <div class="badge-ic"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div>
-  <div class="grow">
-    <div class="label">Prep10 · bản thử</div>
-    <div class="title">10 phút trước buổi — chọn đúng đoạn bài giảng vừa thời gian bạn có</div>
-  </div>
-  <span class="pill"><span class="dot"></span>Chạy riêng · chưa kết nối trang pre-class</span>
-  <span class="pill">Tín hiệu lớp: data pre-class 05–25/11/2026</span>
-</section>
-
-<main class="layout">
-  <section class="stage" id="stage" aria-live="polite"></section>
-
-  <aside class="panel">
-    <div class="panel-head">
-      <div><h2>Trợ lý Prep10</h2><p>Nói ngày học, số phút bạn có, và phần đang lo.</p></div>
+<body class="welcome">
+<button class="icon-btn theme-float" type="button" id="theme" aria-label="Đổi giao diện sáng / tối"><svg class="icon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<main class="welcome-grid">
+  <section class="hero">
+    <div class="hero-brand"><span class="brand on-dark"><b>Prep</b>10<span class="brand-dot"></span></span></div>
+    <div class="hero-body">
+      <h1>Chuẩn bị bài<br>trong 10 phút.</h1>
+      <p>Prep10 chọn đúng những đoạn bài giảng pre-class mà lớp hay kẹt nhất, vừa với số phút bạn có trước mỗi buổi học.</p>
+      <blockquote>“Chỉ có 10 phút trước giờ học — xem đoạn nào cho đáng?”</blockquote>
     </div>
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" aria-selected="true" data-tab="chat"><svg class="icon" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Trao đổi</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="trace"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/></svg>Cách quyết định <span class="n" id="stepcount"></span></button>
+    <div class="hero-foot">AI20K · bản thử của nhóm Vinno</div>
+  </section>
+
+  <section class="gate">
+    <div class="gate-card">
+      <div class="gate-logo"><span class="brand"><b>Prep</b>10<span class="brand-dot"></span></span></div>
+      <span class="tag-demo">BẢN THỬ · DEMO</span>
+      <h2>Bắt đầu</h2>
+      <p class="gate-sub">Bản thử này chạy riêng, <b>không cần đăng nhập</b> và chưa kết nối trang pre-class. Chọn một ngày học để xem Prep10 lập kế hoạch.</p>
+
+      <div class="gate-quick">
+        <a class="gate-btn" href="/app.html?day=3">Day 3 · Prompt Engineering &amp; Tool Calling →</a>
+        <a class="gate-btn" href="/app.html?day=4">Day 4 · Từ chatbot đến agentic agent →</a>
+      </div>
+
+      <a class="btn primary gate-go" href="/app.html">Vào bản thử Prep10 →</a>
+      <p class="gate-note">Dữ liệu tín hiệu lớp lấy từ nhật ký đã ẩn danh của khoá (05–25/11/2026). Không có thông tin cá nhân của học viên nào.</p>
     </div>
-    <div class="feed" id="feed"></div>
-    <div class="trace" id="trace" hidden><p class="sum">Gửi một yêu cầu để xem Prep10 quyết định thế nào: AI hiểu yêu cầu → công cụ tra dữ liệu → AI chọn đoạn → code kiểm.</p></div>
-    <div class="quick" id="quick"></div>
-    <form class="composer" id="form">
-      <textarea id="text" rows="1" placeholder="Vd: Day 3, có 10 phút, phần system prompt hơi lú" aria-label="Tin nhắn cho Prep10"></textarea>
-      <button class="send" id="send" type="submit" aria-label="Gửi"><svg class="icon" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
-    </form>
-    <div class="foot"><svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Mã đoạn, tổng thời gian và mọi con số trong lý do đều được code đối chiếu với dữ liệu lớp.</div>
-  </aside>
+  </section>
 </main>
-<script src="/app.js"></script>
+<script>
+  (function () {
+    var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+    function apply(t) { document.documentElement.dataset.theme = t; }
+    apply(store.get("prep10-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    document.getElementById("theme").onclick = function () {
+      var t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      apply(t); store.set("prep10-theme", t);
+    };
+  })();
+</script>
 </body>
 </html>

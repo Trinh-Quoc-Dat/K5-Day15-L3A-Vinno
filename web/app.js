@@ -203,5 +203,9 @@ QUICK.forEach(([label, text, hard]) => { const c = el("button", "chip" + (hard ?
 $("#form").onsubmit = (e) => { e.preventDefault(); const t = $("#text").value.trim(); if (t) { $("#text").value = ""; send(t); } };
 $("#text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#form").requestSubmit(); } });
 bubble("bot", "Chào bạn! Mai học Day mấy, và tối nay bạn có bao nhiêu phút? Nếu có phần nào đang lo, nói luôn để mình ưu tiên.", "Prep10");
-fetch("/api/days").then((r) => r.json()).then((d) => { S.days = d; renderStage(); });
+fetch("/api/days").then((r) => r.json()).then((d) => {
+  S.days = d; renderStage();
+  const day = new URLSearchParams(location.search).get("day");   // vào thẳng từ màn chào mừng (?day=3)
+  if (day && d.some((x) => Number(x.day) === Number(day))) send(`Mai học Day ${Number(day)}, mình có 10 phút`);
+});
 fetch("/api/health").then((r) => r.json()).then((h) => { $("#model").textContent = `Model: ${h.model}`; });
