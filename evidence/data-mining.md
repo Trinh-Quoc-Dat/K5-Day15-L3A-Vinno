@@ -37,7 +37,7 @@ Chọn ngẫu nhiên có seed 7 trong các (học viên, ngày) Day 03/04 có �
 - Một học viên, Day 03: mở 4/6 video, thật sự xem 0,6 / 19,1 phút (3%)
 - Một học viên, Day 03: mở 2/6 video, thật sự xem 1,2 / 19,1 phút (6%)
 
-Ví dụ cấp đoạn (`data/class_signals.json`): đoạn D04-V2-2 (chain-of-thought) có 29 lượt hỏi trợ giảng và 25 lượt tua lại; câu ôn tập cuối ngày về ý này chỉ 16/27 người làm đúng.
+Ví dụ cấp đoạn (`data/class_signals.json`): đoạn D03-V2-2 (chain-of-thought, mã theo mục lục) có 29 lượt hỏi trợ giảng và 25 lượt tua lại; câu ôn tập cuối ngày về ý này chỉ 16/27 người làm đúng.
 
 ## 4. Giới hạn
 
