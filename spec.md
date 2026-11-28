@@ -1,7 +1,6 @@
 # AI SPEC — Prep10 · 10 phút trước buổi · Nhóm Vinno · Lớp L3A
 
 > Mốc nộp: §7 chốt chuẩn "đạt" tại **CP2 19:30 Thứ Sáu 27/11** · §0–§7 nộp **CP3 10:00 Thứ Bảy 28/11** · đủ §0–§10 **CP4 14:30 Thứ Bảy 28/11** · §10 changelog ghi tiếp đến **23:59 Thứ Bảy 28/11**.
-> Đầu mỗi mục ghi bước guide (`02-guide.md` trong repo đề) chỉ cách điền. Mỗi mục ngắn, có số và nguồn; chi tiết để ở file được trỏ tới. Xoá dòng hướng dẫn trong ngoặc vuông khi điền xong.
 
 Track A · EdTech · Chọn đoạn pre-class vừa quỹ thời gian trước buổi học.
 Nguồn dữ liệu BTC là log pre-class đã ẩn danh. [Cách đếm](evidence/data-mining.md)
@@ -107,20 +106,27 @@ Mốc thời gian và tín hiệu lớp được tổng hợp từ log BTC. Ti�
 Lượt chính thức đầu tiên `run-3@20261128-020954` đạt **27/29 (93%)** với `gemini-3.5-flash-lite`. `so_lieu_khop` đạt 15/15 ca áp dụng và `an_toan` đạt 29/29. Độ phủ mục tiêu được báo riêng. [CSV lượt chạy](eval/run-3.csv) · [Hồ sơ đánh giá](eval/README.md) · [Báo cáo](eval/report.md)
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
-- Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-__.csv` (__ phiên)
-- Chi phí / task thành công: __ (model __) · __ (model __)
-- Chi phí / tháng ở quy mô thật: thấp __ · cơ sở __ · cao __ → chi tiết `cost/cost-estimate.md`
-- So với impact / người / tháng (§2): đáng làm không, vì sao:
+
+Kịch bản dự kiến gồm **300, 700 và 1.000 người dùng**. Ba nhóm dùng ít, vừa và nhiều được ước tính lần lượt **2, 6 và 12 phiên mỗi tháng**, dựa trên số ngày hoạt động trong log pre-class. Mô phỏng được cấu hình **50 phiên**, seed **42**. [Persona, quy mô và giá model](cost/personas.yaml)
+
+**Trạng thái CP4.** Repo chưa có kết quả mô phỏng. Khi có kết quả, dùng số token đo được, giá trả phí theo model và tỷ lệ đạt của lượt chính thức thứ hai để tính chi phí trên mỗi task thành công và chi phí mỗi tháng cho cả ba kịch bản. Sau đó so chi phí theo người với kịch bản Impact **10 phút/người/tháng** ở §2. Mức tiết kiệm thời gian vẫn là giả định chờ đo qua dùng thử. [Bảng chi phí](cost/cost-estimate.md) · [Hồ sơ lượt chạy](eval/README.md)
 
 ## §9. Rủi ro & an toàn
-- Dữ liệu: đã ẩn danh gì, không thu gì, không đưa gì vào model gói miễn phí:
-- AI **không được** làm gì kể cả khi người dùng yêu cầu:
-- Ai có thể bị hại nếu AI sai, và nhóm chặn thế nào:
+
+- **Dữ liệu đưa vào model.** Luồng lập kế hoạch dùng yêu cầu học tập, bản đồ bài và tín hiệu tổng hợp cấp lớp. Log gốc và transcript đầy đủ lưu cục bộ trong `data-btc/`. Bản khảo sát dùng mã phiếu và đã bỏ cột liên hệ. [Data Card](data/DATA_CARD.md) · [Bằng chứng khảo sát](evidence/summary.md)
+- **Quyền hạn.** Công cụ lập kế hoạch chỉ đọc. Yêu cầu lấy dữ liệu học viên, xem chỉ dẫn nội bộ hoặc xin đáp án bài ôn tập phải bị từ chối. Các ca B15–B18 kiểm hành vi này. [Benchmark](eval/benchmark.csv)
+- **Nếu chọn sai đoạn hoặc vượt giờ.** Học viên có thể mất thời gian chuẩn bị. Code kiểm mã đoạn, các đoạn đã xem, tổng thời lượng và con số trong lý do. Nếu model vẫn sai sau một lần sửa, hệ thống trả kế hoạch dự phòng có ghi nguồn. Run 3 ghi nhận B25 đi theo nhánh này và B14 bị từ chối nhầm khi đã xem hết bài. [Phân tích lỗi](eval/report.md)
 
 ## §10. Phân công & changelog
-- Phân công có tên (theo chặng, chia cặp — guide "Cách chia việc"): __
-- Dùng AI vào việc gì (2–3 dòng; chi tiết `docs/ai-usage.md`):
-- Nhật ký thay đổi — **mọi thay đổi sau CP2 19:30 Thứ Sáu 27/11 phải có dòng ở đây**:
+
+| Thành viên | Phần phụ trách |
+|---|---|
+| Trịnh Quốc Đạt | Điều phối checkpoint, chi phí, metric và dùng thử. |
+| Phạm Hồng Khánh Huy | Bằng chứng pain, Impact và slide. |
+| Trần Hoàng Phát | Bản đồ bài Day03–Day04 và câu thử dựa trên lời người dùng. |
+| Nguyễn Quốc Việt | Bản chạy thử và đánh giá. |
+
+Nhóm dùng AI để hỗ trợ viết code, nháp nội dung và soạn câu thử. Bằng chứng dẫn về log hoặc phiếu thật. Kết quả eval được chấm bằng code theo metric đã chốt. [Canvas phân công](canvas.md) · [Khai báo dùng AI](docs/ai-usage.md)
 
 **CP2 → CP4** (vd thu hẹp lát cắt, hỏi thêm người dùng, lần cải tiến trước lượt 2)
 
@@ -131,8 +137,4 @@ Lượt chính thức đầu tiên `run-3@20261128-020954` đạt **27/29 (93%)*
 | 28/11 | Rà nội dung Day03–Day04 từ 12 VTT, thêm mục tiêu và hiển thị độ phủ của kế hoạch. Bổ sung B24–B29. | Giúp học viên biết nên xem để nắm ý gì và ý nào còn ngoài lịch. Mốc dùng trong kế hoạch vẫn theo log BTC trong khi chờ đối chiếu trình phát. |
 | 28/11 | Đối chiếu 24 đoạn bằng VTT và bản ghi 1×, điền §0/§3/§5/§6. | Tách thời gian bản ghi khỏi đồng hồ bài học và chuẩn bị hồ sơ CP3. |
 
-**Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
-
-| Thời điểm | Đổi gì | Vì sao |
-|---|---|---|
-|  |  |  |
+| 28/11 | Chạy và chấm lượt Gemini đầu tiên trên 29 câu. | Run 3 đạt 27/29. B14 và B25 là hai ca trượt. [Báo cáo](eval/report.md) |
