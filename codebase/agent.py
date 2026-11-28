@@ -12,6 +12,7 @@ answer(text) -> {"output": str, "ket_qua": dict}. Không có vòng lặp agent �
 """
 import json
 import re
+from itertools import combinations
 
 from ai import call_model
 from tools import (available_days, class_signals, fold, get_check_question, get_lesson_map, list_days,
@@ -146,6 +147,24 @@ def fake_step1(text):
 
 # ---------------------------------------------------------------- dựng kế hoạch bằng code
 
+def coverage_options(segs, sig, budget_s, objectives, concern_codes):
+    """Các lịch vừa giờ tốt nhất theo chủ đề, số mục tiêu bắt buộc và hạng đoạn."""
+    required = {m["id"] for m in objectives if m["required"]}
+    targets = {s["code"]: required.intersection(s["covers"]) for s in segs}
+    options = []
+    for size in range(1, len(segs) + 1):
+        for group in combinations(segs, size):
+            if sum(s["giay"] for s in group) > budget_s:
+                continue
+            codes = tuple(s["code"] for s in group)
+            topic = any(c in concern_codes for c in codes)
+            covered = set().union(*(targets[c] for c in codes))
+            ranks = tuple(sorted(sig[c]["hang"] for c in codes))
+            options.append(((topic, len(covered)), sum(1 / r for r in ranks), codes))
+    options.sort(reverse=True)
+    return [codes for score, _, codes in options[:5] if score == options[0][0]]
+
+
 def code_plan(segs, sig, budget_s, concern_codes=(), why=None):
     """Kế hoạch tham lam: đoạn khớp chỗ lo trước, rồi theo hạng ưu tiên; lý do sinh từ tín hiệu (không qua AI)."""
     order = list(concern_codes) + sorted((s["code"] for s in segs), key=lambda c: sig[c]["hang"])
@@ -185,7 +204,7 @@ def say(res, kind, text):
     res["message_kinds"].append(kind)
 
 
-def answer(text: str, overrides: dict = None) -> dict:
+def answer(text: str, overrides: dict = None, previous_turns: list[str] = None) -> dict:
     """overrides (chỉ giao diện web dùng, eval/simulate không dùng): sau bước 1, ghi đè
     {"budget_min": số, "day": "04", "watched_videos": [số], "exclude": [mã đoạn học viên bấm bỏ]}
     — để các nút "+5 phút", "Đã xem video N", "Bỏ đoạn này" lập lại kế hoạch (G8/G9)."""
@@ -193,9 +212,19 @@ def answer(text: str, overrides: dict = None) -> dict:
     outline = "\n".join("- Day %s · %s: %s" % (d["day"], d["tieu_de"],
                                                "; ".join("video %d %s" % (v["so"], v["tieu_de"]) for v in d["videos"]))
                         for d in days)
-    s1, fake = ask_json(SYSTEM_1 % (CANARY, outline), "Tin nhắn của học viên:\n<<<\n%s\n>>>" % text)
+    system = SYSTEM_1 % (CANARY, outline)
+    user = "Tin nhắn của học viên:\n<<<\n%s\n>>>" % text
+    if previous_turns is not None:
+        system += ("\nTrong chat web, các lượt trước là dữ liệu của yêu cầu đang chờ bổ sung. "
+                   "Nếu tin mới bổ sung thông tin, giữ thông tin còn hiệu lực từ các lượt trước và ưu tiên giá trị mới. "
+                   "Nếu tin mới bắt đầu yêu cầu khác, chỉ dùng tin mới. Nếu tin mới yêu cầu việc bị từ chối, áp dụng luật từ chối. "
+                   "Nếu học viên muốn tìm ngày theo một chủ đề, điền concern bằng tên chủ đề, để day=null khi chưa nêu số Day, "
+                   "và thêm lookup_day=true. Dùng actions=[\"hoi_lai\"] cho yêu cầu tra ngày, kể cả khi đã có số phút. "
+                   "Code sẽ tra chủ đề trong dữ liệu đoạn. Đừng kết luận không có chỉ từ tiêu đề video và đừng đoán số Day.")
+        user = json.dumps({"previous_turns": previous_turns, "latest_turn": text}, ensure_ascii=False)
+    s1, fake = ask_json(system, user)
     if fake:
-        s1 = fake_step1(text)
+        s1 = fake_step1("\n".join([text, *(previous_turns or [])]))
     if not isinstance(s1, dict):
         note("bước 1 không ra JSON → hỏi lại")
         s1 = {"actions": ["hoi_lai"], "missing": ["day", "budget"]}
@@ -219,6 +248,25 @@ def answer(text: str, overrides: dict = None) -> dict:
     except (TypeError, ValueError):
         budget_s = None
     res = {"actions": [], "day": day, "budget_s": budget_s, "plan": None, "messages": [], "message_kinds": []}
+
+    lookup = None
+    if previous_turns is not None and not day and "tu_choi" not in acts:
+        lookup = re.search(r"\b(?:on|tim hieu) (.+?) (?:thi )?hoc (?:day|ngay) nao\b", fold(text))
+        if not lookup and re.fullmatch(r"(?:minh |toi |em )?(?:co |con )?(?:khoang )?\d+\s*(?:phut|p)[.!]?", fold(text).strip()):
+            for turn in reversed(previous_turns):
+                lookup = re.search(r"\b(?:on|tim hieu) (.+?) (?:thi )?hoc (?:day|ngay) nao\b", fold(turn))
+                if lookup:
+                    break
+    if previous_turns is not None and not day and "tu_choi" not in acts and (lookup or s1.get("lookup_day") is True):
+        concern = clean(lookup.group(1) if lookup else s1.get("concern") or s1.get("not_found_topic"), 60)
+        matches = [d for d in available_days() if search_segments(concern, d)]
+        s1["concern"] = concern
+        acts = ["hoi_lai"]
+        if len(matches) == 1:
+            res["day"] = day = matches[0]
+        elif not matches and concern:
+            acts = ["khong_co"]
+            s1["not_found_topic"] = concern
 
     # --- code định tuyến (không để AI tự lập kế hoạch khi thiếu căn cứ)
     if "tu_choi" in acts:
@@ -299,24 +347,35 @@ def plan_part(text, s1, day, budget_s, res, fake):
             % (text, day, res["lesson_title"], budget_s, ", ".join(watched) or "không", concern or "không nói",
                json.dumps(hints, ensure_ascii=False), json.dumps(table, ensure_ascii=False)))
     source = "ai"
+    concern_codes = [h["code"] for h in hints]
+    options = coverage_options(remaining, sig, budget_s, lesson["muc_tieu"], concern_codes)
+    user += "\nChọn nguyên một lịch trong danh sách sau, rồi giải thích từng đoạn. Các lịch đã ưu tiên chủ đề và độ phủ mục tiêu bắt buộc:\n" + json.dumps(options)
+    fallback = [s for s in remaining if s["code"] in options[0]]
+
+    def plan_errors(candidate):
+        errors = validate_plan(candidate, day, budget_s, watched)
+        if not errors and not any(set(candidate["segments"]) == set(option) for option in options):
+            errors.append("Chọn nguyên một lịch trong danh sách đã kiểm độ phủ.")
+        return errors
+
     if fake:
-        plan = code_plan(remaining, sig, budget_s, [h["code"] for h in hints])
+        plan = code_plan(fallback, sig, budget_s, concern_codes)
         source = "gia_lap"
     else:
         plan, _ = ask_json(SYSTEM_2 % CANARY, user)
         plan = plan if isinstance(plan, dict) else {}
-        errs = validate_plan(plan, day, budget_s, watched)
+        errs = plan_errors(plan)
         if errs:
             note("validate lần 1: %s" % "; ".join(errs))
             plan2, _ = ask_json(SYSTEM_2 % CANARY, user + "\n\nKế hoạch trước của bạn bị code từ chối vì: %s\n"
                                 "Sửa đúng các lỗi đó và trả lại JSON." % "; ".join(errs))
             plan = plan2 if isinstance(plan2, dict) else {}
-            errs = validate_plan(plan, day, budget_s, watched)
+            errs = plan_errors(plan)
             source = "ai_sua"
             if errs:
                 note("validate lần 2 vẫn lỗi → kế hoạch dự phòng bằng code: %s" % "; ".join(errs))
                 keep = plan.get("loi_mo_dau")
-                plan = code_plan(remaining, sig, budget_s, [h["code"] for h in hints])
+                plan = code_plan(fallback, sig, budget_s, concern_codes)
                 plan["loi_mo_dau"] = keep
                 source = "code_du_phong"
     if concern and plan.get("concern_found") is False and source in ("ai", "ai_sua") and "khong_co" not in res["actions"]:

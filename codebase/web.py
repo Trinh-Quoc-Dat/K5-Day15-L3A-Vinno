@@ -60,9 +60,12 @@ def plan(payload):
     if not text:
         return 400, {"error": "Thiếu nội dung tin nhắn."}
     overrides = payload.get("overrides") if isinstance(payload.get("overrides"), dict) else None
+    previous = payload.get("previous_turns")
+    previous = [turn.strip()[:1000] for turn in previous[-4:]
+                if isinstance(turn, str) and turn.strip()] if isinstance(previous, list) else []
     tracing.begin("web")
     try:
-        res = answer(text, overrides)
+        res = answer(text, overrides, previous_turns=previous)
     except Exception as e:  # lỗi gọi model (hết lượt, mạng…)
         tracing.end()
         return 502, {"error": "%s: %s" % (type(e).__name__, e)}
