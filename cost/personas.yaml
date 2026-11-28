@@ -31,6 +31,10 @@ personas:
     source: "data/preclass M5: 55/436 học viên có hoạt động ≥7 ngày / 21 ngày; ~8,5 ngày × 30/21 ≈ 12 phiên / tháng; 2 lượt / phiên vì nhóm này hay xin đổi kế hoạch (tự ước tính)"
 
 prices:
+  - model: gpt-4o-mini
+    input: 0.15
+    output: 0.60
+    source: "https://developers.openai.com/api/docs/models/gpt-4o-mini · Standard, tính toàn bộ token đầu vào theo giá không cache · xem 28/11/2026"
   - model: gemini-3.1-flash-lite
     input: 0.25
     output: 1.50

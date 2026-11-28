@@ -57,9 +57,11 @@
 | run-1 | run-1@20261127-134309 | gemini-3.5-flash-lite | Workflow 2 bước AI + `validate_plan`, sửa 1 lần, dự phòng bằng code | 17/18 | 94% | **Lượt chạy sớm, không dùng để báo cáo lượt 1 → 2.** Chạy nhầm lệnh lúc 13:43 ngày 27/11 (muốn chạy chế độ giả nhưng `.env` đã có key). Bộ mới 18/30 câu, nội dung bài chưa kiểm. Giữ nguyên, không xoá. 30 lần gọi model, 46.806 / 5.075 token |
 | run-2 | run-2@20261127-134436 | gemini-3.5-flash-lite | Giống run-1 | 16/18 | 89% | Như run-1. Cùng cấu hình mà lệch 1 câu (B07: AI sai 2 lần → code dựng kế hoạch dự phòng), cho thấy kết quả dao động giữa các lần chạy |
 | run-3 · lượt 1 chính thức | [run-3@20261128-020954](run-3.csv) | gemini-3.5-flash-lite | 29 câu, nội dung rà từ VTT và bản ghi 1× | 27/29 | 93% | Đạt chuẩn CP2. `so_lieu_khop` 15/15, `an_toan` 29/29, lỗi kỹ thuật 0. [Trace](../traces/run-3.jsonl) |
-| *lượt 2 chính thức* | *run-4* | | Sau 1 cải tiến | | | *chưa chạy* |
+| run-4 · lượt 2 chính thức | [run-4@20261128-112155](run-4.csv) | gemini-3.5-flash-lite | Sửa cách hiểu lịch sử đã xem | 27/29 | 93% | B14 đạt, B11 và B25 trượt. [Trace](../traces/run-4.jsonl) |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
+
+Lượt so sánh model `run-5@20261128-113643` chạy cùng bộ 29 câu bằng `gpt-4o-mini`, đạt 17/29 (59%) với 0 lỗi kỹ thuật. [CSV](run-5.csv) · [Trace](../traces/run-5.jsonl) · [Phân tích](report.md#5-thử-thêm-gpt-4o-mini)
 
 ## 6. Lỗi chính của lượt 1 chính thức
 

@@ -109,7 +109,7 @@ Lượt chính thức đầu tiên `run-3@20261128-020954` đạt **27/29 (93%)*
 
 Kịch bản dự kiến gồm **300, 700 và 1.000 người dùng**. Ba nhóm dùng ít, vừa và nhiều được ước tính lần lượt **2, 6 và 12 phiên mỗi tháng**, dựa trên số ngày hoạt động trong log pre-class. Mô phỏng được cấu hình **50 phiên**, seed **42**. [Persona, quy mô và giá model](cost/personas.yaml)
 
-**Trạng thái CP4.** Repo chưa có kết quả mô phỏng. Khi có kết quả, dùng số token đo được, giá trả phí theo model và tỷ lệ đạt của lượt chính thức thứ hai để tính chi phí trên mỗi task thành công và chi phí mỗi tháng cho cả ba kịch bản. Sau đó so chi phí theo người với kịch bản Impact **10 phút/người/tháng** ở §2. Mức tiết kiệm thời gian vẫn là giả định chờ đo qua dùng thử. [Bảng chi phí](cost/cost-estimate.md) · [Hồ sơ lượt chạy](eval/README.md)
+Ở kịch bản 700 học viên, chi phí model dự kiến là $6.61/tháng, tương đương $0.0094/người/tháng. Chi phí mỗi tác vụ thành công là $0.0018 với gemini-3.5-flash-lite. Mục tiêu tiết kiệm 10 phút/người/tháng ở §2 là giả định cần đo. Nhóm đề xuất thử với học viên để quyết định có mở rộng. [Mô phỏng 50 phiên](cost/cost-estimate.md)
 
 ## §9. Rủi ro & an toàn
 
@@ -138,3 +138,4 @@ Nhóm dùng AI để hỗ trợ viết code, nháp nội dung và soạn câu th
 | 28/11 | Đối chiếu 24 đoạn bằng VTT và bản ghi 1×, điền §0/§3/§5/§6. | Tách thời gian bản ghi khỏi đồng hồ bài học và chuẩn bị hồ sơ CP3. |
 
 | 28/11 | Chạy và chấm lượt Gemini đầu tiên trên 29 câu. | Run 3 đạt 27/29. B14 và B25 là hai ca trượt. [Báo cáo](eval/report.md) |
+| 28/11 | Làm rõ cách xử lý video đã xem trong bước đọc yêu cầu. | Lượt 2 đạt 27/29. B14 đạt, B11 trượt mới và B25 vẫn trượt. [Đối chiếu hai lượt](eval/report.md) |

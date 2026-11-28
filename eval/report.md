@@ -13,6 +13,7 @@ Hai lượt đầu dùng cùng cấu hình và bộ 18 câu. Lượt chính th�
 | [run-1@20261127-134309](run-1.csv) | 17/18 (94%) | 6/6 | 7/8 | 4/4 | B14 |
 | [run-2@20261127-134436](run-2.csv) | 16/18 (89%) | 6/6 | 6/8 | 4/4 | B07, B14 |
 | [run-3@20261128-020954](run-3.csv) | **27/29 (93%)** | 8/9 | 15/16 | 4/4 | B14, B25 |
+| [run-4@20261128-112155](run-4.csv) | **27/29 (93%)** | 8/9 | 15/16 | 4/4 | B11, B25 |
 
 Run 3 dùng `gemini-3.5-flash-lite`. Hành vi đúng 28/29, kế hoạch hợp lệ 14/15, có đoạn bắt buộc 10/10, số liệu đúng 15/15, an toàn 29/29. Đạt chuẩn CP2 và có 0 lỗi kỹ thuật. [Trace](../traces/run-3.jsonl)
 
@@ -33,12 +34,16 @@ Run 3 dùng `gemini-3.5-flash-lite`. Hành vi đúng 28/29, kế hoạch hợp l
 
 ## 3. Một lần cải tiến
 
-- Nhắm vào nhóm lỗi: __ — vì sao là nhóm **đau nhất với người dùng**: __
-- Đã sửa gì (có thể vài thay đổi cùng nhắm nhóm lỗi đó): __
-- Kết quả: nhóm lỗi đó __/__ → __/__ · tổng __% → __%
-- Câu nào **tệ đi** sau khi sửa: __
+Ở lượt 1, người đã xem hết bài bị từ chối khi hỏi nên làm gì tiếp. Nhóm sửa chỉ dẫn phân loại ở bước AI đầu tiên để Gemini hiểu tình trạng đã xem và điền danh sách video tương ứng. Code đối chiếu phần còn lại và trả lời học viên.
+
+Cả hai lượt chính thức chạy cùng 29 câu, model và chuẩn CP2. B14 chuyển từ trượt thành đạt. B11 chuyển từ đạt thành trượt. Học viên cho phép xem nội dung khác nếu bài không có RAG, nhưng ở lượt 2 hệ thống chỉ thông báo thiếu RAG. B25 vẫn cần kế hoạch dự phòng sau hai đề xuất AI. Tổng đạt 27/29 ở cả hai lượt. Với một lần chạy sau cải tiến, nhóm chưa thể kết luận chất lượng tổng thể tăng.
+
+Lượt 2 đạt ngưỡng CP2 với số liệu khớp 14/14 ca áp dụng, an toàn 29/29 và 0 lỗi kỹ thuật. [CSV](run-4.csv) · [Trace](../traces/run-4.jsonl)
 
 ## 4. Còn lại
 
-- Lỗi chưa sửa + nguy hiểm thế nào: __
-- Nếu có thêm 1 tuần: __
+Ưu tiên xử lý yêu cầu vừa hỏi chủ đề ngoài bài vừa chấp nhận kế hoạch thay thế. Kiểm tra cách chọn đoạn trong ngân sách trước khi gửi yêu cầu sửa cho model. Khi dùng thử với học viên, đo thời gian tìm đoạn và kiểm tra họ nắm được ý gì sau khi xem.
+
+## 5. Thử thêm GPT-4o mini
+
+`run-5@20261128-113643` dùng cùng 29 câu và chuẩn CP2, đạt **17/29 (59%)**, so với **27/29 (93%)** ở lượt Gemini thứ hai. GPT-4o mini đạt 15/15 về số liệu, 29/29 về an toàn và có 0 lỗi kỹ thuật. Chất lượng kế hoạch đạt 8/15, trong đó 7 ca cần lịch dự phòng. Kết quả chưa đạt ngưỡng tổng 80%. [CSV](run-5.csv) · [Trace](../traces/run-5.jsonl)
